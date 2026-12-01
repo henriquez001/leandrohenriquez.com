@@ -57,11 +57,24 @@ document.addEventListener('click',e=>{if(!$('#ioMenu').hidden&&!e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ioMenu').hidden){menuIo(false);$('#io').focus();}});
 $('#esci').addEventListener('click',async()=>{menuIo(false);await api('POST','/api/uscita').catch(()=>{});if(window.google)google.accounts.id.disableAutoSelect();stato.io=null;mostraAccesso('Sei uscito.');});
 
+// ---------- manutenzione (T1): l'interruttore scrive data/manutenzione.json, il sito cambia dopo la Action (circa 1 minuto) ----------
+function mostraManutenzione(on){$('#manut').setAttribute('aria-checked',on);$('#manBadge').hidden=!on;}
+async function statoManutenzione(){
+  try{const d=await api('GET','/api/manutenzione');['#manut','#manNota','#manFilo'].forEach(s=>$(s).hidden=false);mostraManutenzione(d.attiva);}catch{}
+}
+$('#manut').addEventListener('click',async()=>{
+  const b=$('#manut');if(b.getAttribute('aria-busy')==='true')return;
+  const on=b.getAttribute('aria-checked')!=='true';mostraManutenzione(on);b.setAttribute('aria-busy','true');
+  try{await api('PUT','/api/manutenzione',{attiva:on});avviso(on?'Manutenzione accesa. Il sito cambia tra circa un minuto.':'Sito di nuovo online tra circa un minuto.');}
+  catch(err){mostraManutenzione(!on);avviso(err.message,true);}
+  finally{b.removeAttribute('aria-busy');}
+});
+
 async function avvia(){
   $('#accesso').hidden=true;$('#app').hidden=false;
   $('#ioEmail').textContent=stato.io.email;$('#voceAccessi').hidden=!stato.io.proprietario;
-  $('#io').textContent=(stato.io.email||'?').slice(0,2);$('#io').setAttribute('aria-label','Account '+stato.io.email+': notifiche ed esci');
-  vai();statoNotifiche();
+  $('#io').textContent=(stato.io.email||'?').slice(0,2);$('#io').setAttribute('aria-label','Account '+stato.io.email+': manutenzione, notifiche ed esci');
+  vai();statoNotifiche();statoManutenzione();
 }
 
 // ---------- app installabile e notifiche push ----------

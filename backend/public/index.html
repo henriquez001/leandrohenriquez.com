@@ -26,11 +26,16 @@
     <nav class="sez" aria-label="Sezioni del pannello">
       <a href="#progetti" data-s="progetti">Progetti</a><a href="#app" data-s="app">App</a><a href="#statistiche" data-s="statistiche">Statistiche</a><a href="#accessi" data-s="accessi" id="voceAccessi" hidden>Accessi</a>
     </nav>
+    <span class="manBadge" id="manBadge" hidden>In manutenzione</span>
     <a class="sito" href="https://leandrohenriquez.com/" target="_blank" rel="noopener">Vedi il sito ↗</a>
     <button class="io" id="io" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ioMenu">··</button>
     <!-- menu dell'account: nasce dal pulsante che lo apre -->
     <div class="io-menu" id="ioMenu" hidden>
       <span id="ioEmail" class="lbl"></span>
+      <!-- manutenzione (variante T1 scelta da Leandro il 1/12/2026): tutta la riga è l'interruttore -->
+      <button id="manut" class="manut" type="button" role="switch" aria-checked="false" aria-describedby="manNota" hidden><span>Sito in manutenzione</span><span class="sw" aria-hidden="true"></span></button>
+      <p id="manNota" class="manNota" hidden>Acceso, chi apre il sito vede «Presto.». Il pannello e Vitrum restano come sono.</p>
+      <hr class="manFilo" id="manFilo" hidden>
       <button id="notifiche" type="button" aria-pressed="false" hidden>Notifiche</button>
       <a href="https://leandrohenriquez.com/" target="_blank" rel="noopener">Vedi il sito ↗</a>
       <button id="esci" type="button">Esci</button>

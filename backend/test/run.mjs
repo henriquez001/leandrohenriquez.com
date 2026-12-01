@@ -238,5 +238,13 @@ await prova('portfolio su misura: ne restano 5, le più vecchie si tolgono',asyn
   const l=await chiama('GET','/api/portfolio/versioni',{cookie:cProp});assert.equal(l.dati.versioni.length,5);assert.ok(!l.dati.versioni.some(v=>v.id===vid));assert.ok(!kv.has('portfolio-v-'+vid));
   assert.equal((await chiama('DELETE','/api/portfolio/versioni/'+l.dati.versioni[0].id,{cookie:cProp})).stato,200);
   assert.equal((await chiama('GET','/api/portfolio/versioni',{cookie:cProp})).dati.versioni.length,4);});
+await prova('manutenzione: spenta se il file manca, si accende e si spegne con un commit',async()=>{
+  assert.equal((await chiama('GET','/api/manutenzione')).stato,401);
+  let r=await chiama('GET','/api/manutenzione',{cookie:cProp});assert.equal(r.stato,200);assert.equal(r.dati.attiva,false);
+  assert.equal((await chiama('PUT','/api/manutenzione',{cookie:cProp,corpo:{attiva:'sì'}})).stato,422);
+  r=await chiama('PUT','/api/manutenzione',{cookie:cProp,corpo:{attiva:true}});assert.equal(r.stato,200);
+  assert.deepEqual(JSON.parse(commits[head].files.get('data/manutenzione.json')),{attiva:true});assert.match(commits[head].msg,/manutenzione/);
+  assert.equal((await chiama('GET','/api/manutenzione',{cookie:cProp})).dati.attiva,true);
+  await chiama('PUT','/api/manutenzione',{cookie:cProp,corpo:{attiva:false}});assert.equal((await chiama('GET','/api/manutenzione',{cookie:cProp})).dati.attiva,false);});
 await prova('uscita cancella il cookie',async()=>{const r=await chiama('POST','/api/uscita',{cookie:cProp});assert.equal(r.cookie,'hl_sessione=');});
 console.log(`\n${ok} prove superate`);

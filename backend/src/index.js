@@ -8,6 +8,7 @@ import {anteprima} from './anteprima.js';
 import schema from '../../tools/schema.js';
 const {SLUG,controllaVoce,controllaIndice,controllaPagina,generaIndiceJS,controllaApp,controllaElencoApp,inserisciRiquadri}=schema;
 
+const MANUTENZIONE='data/manutenzione.json';
 const INDICE='data/progetti.json',INDICE_JS='assets/js/indice.js',APP='data/app.json',LAB='laboratorio/index.html';
 const MAX_HTML=2*1024*1024;
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -168,6 +169,16 @@ export function crea({fetchImpl}={}){
   });
 
   // --- statistiche ---
+  // --- manutenzione (scelta di Leandro del 1/12/2026): il pannello scrive data/manutenzione.json, l'Action stile.yml
+  //     sostituisce ogni pagina pubblica con la pagina «Presto.» (Vitrum escluso). Spenta, tornano le pagine vere.
+  R('GET','/api/manutenzione',async(req,env)=>{const gh=new GitHub(env,f);const d=await gh.leggiJSON(MANUTENZIONE);return json({attiva:!!(d&&d.attiva===true)});});
+  R('PUT','/api/manutenzione',async(req,env,s)=>{
+    const {attiva}=await corpo(req);if(typeof attiva!=='boolean')throw new Errore(422,'attiva deve essere true o false');
+    const gh=new GitHub(env,f);const base=await gh.testa();
+    await gh.commit([{percorso:MANUTENZIONE,testo:JSON.stringify({attiva},null,1)+'\n'}],attiva?'Pannello: sito in manutenzione':'Pannello: sito di nuovo online',base,s.email);
+    return json({attiva});
+  });
+
   R('GET','/api/statistiche',async(req,env)=>json(await statistiche(env,new URL(req.url).searchParams.get('giorni'),f)));
 
   // --- portfolio PDF: privato. Lo genera la Action "Portfolio PDF", lo scarica solo chi entra nel pannello ---

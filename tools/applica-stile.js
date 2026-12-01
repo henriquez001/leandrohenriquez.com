@@ -48,4 +48,9 @@ for(const rel of PAGINE){
   if(!src){console.warn('nessuna versione di',rel,'per',nome);continue;}
   scrivi(radice,blocchi(leggi(src),rel));
 }
-console.log(`stile "${nome}" applicato (${cambiati} file cambiati)`);
+/* Manutenzione (scelta di Leandro del 1/12/2026): se data/manutenzione.json dice {"attiva": true}, ogni pagina pubblica
+   diventa stili/manutenzione.html («Presto.»). Vitrum non sta in stili/, quindi resta com'è. Spenta, il giro sopra rimette le pagine vere. */
+const fMan=path.join(R,'data/manutenzione.json');
+const manutenzione=fs.existsSync(fMan)&&JSON.parse(leggi(fMan)).attiva===true;
+if(manutenzione){const pag=leggi(path.join(dirStili,'manutenzione.html'));for(const rel of PAGINE)scrivi(path.join(R,rel),pag);}
+console.log(`stile "${nome}" applicato (${cambiati} file cambiati)${manutenzione?', sito in MANUTENZIONE':''}`);
