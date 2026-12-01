@@ -74,6 +74,11 @@ nel repo, non cancellarlo). Lo stato del lavoro e i problemi aperti sono in HAND
   `data/bianco.json` (a mano, per slug): breve, testo, ruolo, esito, cliente, con, gruppo, categoria, colore, immagine, galleria.
   Il movimento sta tutto sotto `html.mv` (spento con «riduci movimento» e senza JavaScript). Pagine che esistono solo in bianco
   (lavori/, studio/, contatti/, schede) restano nella radice se si torna a un altro stile.
+- **Manutenzione** (scelta di Leandro del 1/12/2026: pagina A «Presto.», interruttore T1): `data/manutenzione.json` `{"attiva": true|false}`
+  lo scrive il pannello (riga «Sito in manutenzione» nel menu dell'account, `GET/PUT /api/manutenzione`; acceso, nella barra compare
+  la pastiglia «In manutenzione»). L'Action `stile.yml` lancia `applica-stile.js`, che con `attiva: true` copia `stili/manutenzione.html`
+  al posto di OGNI pagina pubblica (404 compresa); spenta, rimette le pagine vere. Vitrum resta raggiungibile. La pagina riusa
+  l'ingresso del sito (bianco.css/bianco.js) ed è `noindex`; si modifica a mano in `stili/manutenzione.html`.
 - Vitrum non cambia con lo stile. Il pannello ha la sua estetica (backend/public/tema.css).
 
 ## Struttura

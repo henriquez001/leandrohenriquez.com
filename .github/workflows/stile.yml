@@ -1,4 +1,5 @@
 # Applica lo stile grafico scelto in data/stile.json (dal pannello) a tutto il sito: node tools/applica-stile.js.
+# Con data/manutenzione.json {"attiva": true} (interruttore del pannello) ogni pagina pubblica diventa la pagina «Presto.».
 # Stili in stili/<nome>/. Le pagine dello stile "bianco" (attivo dal 24/11/2026) sono generate dai dati: node tools/genera-bianco.js.
 name: Stile del sito
 on:
@@ -6,6 +7,7 @@ on:
     branches: [main]
     paths:
       - data/stile.json
+      - data/manutenzione.json
       - data/progetti.json
       - data/bianco.json
       - data/app.json
@@ -51,7 +53,7 @@ jobs:
           if git diff --cached --quiet; then echo "Niente da cambiare"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Stile del sito: $(node -p 'require("./data/stile.json").stile')"
+          git commit -m "Stile del sito: $(node -p 'require("./data/stile.json").stile')$(node -p 'require("./data/manutenzione.json").attiva?" (in manutenzione)":""')"
           git push
           # un push fatto da questa Action non fa ripartire GitHub Pages da solo: lo si chiede esplicitamente
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages ripartirà al prossimo push"

@@ -50,6 +50,16 @@ a{color:inherit}
 .io-menu .lbl{padding:8px 12px 10px;overflow-wrap:anywhere}
 .io-menu button,.io-menu a{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font:400 15px var(--f)}
 .io-menu button:hover,.io-menu a:hover,.io-menu :focus-visible{background:var(--carta-2)}
+/* manutenzione: riga-interruttore nel menu dell'account + pastiglia nella barra quando è accesa */
+.io-menu .manut{justify-content:space-between;gap:14px}
+.io-menu .manut[aria-busy=true]{opacity:.55;cursor:progress}
+.manut .sw{flex:none}.manut[aria-checked=true] .sw{background:var(--ink)}.manut[aria-checked=true] .sw::after{transform:translateX(18px)}
+.manNota{padding:0 12px 8px;font-size:12px;line-height:1.45;color:var(--ink-2);max-width:260px}
+.manFilo{border:0;border-top:1px solid var(--riga);margin:4px 8px}
+.manBadge{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--f);padding:5px 12px;border-radius:99px;background:var(--ink);color:#fff;white-space:nowrap;flex:none}
+.manBadge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.manBadge[hidden]{display:none}
+@media (max-width:860px){.bar:has(.manBadge:not([hidden])) .marchio i{display:none}} /* sul telefono la pastiglia prende il posto di «pannello» */
 @keyframes nasce{from{opacity:0;transform:scale(.94)}}
 
 /* accesso */
