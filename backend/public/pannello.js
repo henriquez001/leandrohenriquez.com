@@ -70,11 +70,68 @@ $('#manut').addEventListener('click',async()=>{
   finally{b.removeAttribute('aria-busy');}
 });
 
+// ---------- centro avvisi (C2, scelta di Leandro del 3/12/2026) ----------
+// Esiti delle GitHub Actions (controlli, pubblicazioni) spiegati in italiano: cosa è successo, perché, cosa fare.
+// Le notifiche sul telefono aprono #avvisi/<giro>: la lista si apre già su quell'avviso.
+const av={dati:null,aperto:null,t:null};
+const quandoIt=s=>{const d=new Date(s),oggi=new Date(),ieri=new Date(Date.now()-864e5),o=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  if(d.toDateString()===oggi.toDateString())return 'oggi '+o;if(d.toDateString()===ieri.toDateString())return 'ieri '+o;
+  return d.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'})+' '+o;};
+async function caricaAvvisi(){
+  try{av.dati=await api('GET','/api/avvisi');}catch(e){av.dati={errore:e.message,avvisi:[]};}
+  const n=av.dati.problemi||0,b=$('#avvisiN');b.hidden=!n;b.textContent=n;
+  $('#avvisiBtn').setAttribute('aria-label',n?`Avvisi: ${n} ${n===1?'cosa non va':'cose non vanno'}`:'Avvisi: tutto a posto');
+  if(!$('#avvisiLista').hidden)disegnaAvvisi();
+}
+function disegnaAvvisi(){
+  const d=av.dati,c=$('#avvisiCorpo');
+  if(!d){c.innerHTML='<p class="avNota"><span class="carica"></span> carico…</p>';return;}
+  if(d.errore){c.innerHTML=`<p class="avNota err">${esc(d.errore)}</p>`;return;}
+  if(d.permesso===false){c.innerHTML=`<p class="avNota">${esc(d.messaggio)}</p>`;return;}
+  if(av.aperto&&!d.avvisi.some(x=>x.id===av.aperto))av.aperto=trovaAvviso(av.aperto);
+  if(!d.avvisi.length){c.innerHTML='<p class="avNota">Niente da segnalare: i controlli del sito sono a posto.</p>';return;}
+  const nota=d.problemi?'':'<p class="avNota">Tutto a posto adesso. Qui sotto quello che è successo di recente.</p>';
+  c.innerHTML=nota+d.avvisi.map(a=>{
+    const ap=av.aperto===a.id,sp=a.spiegazione;
+    const corpo=sp?`<h3>Cosa è successo</h3><p>${esc(sp.successo)}</p><h3>Perché</h3><p>${esc(sp.perche)}</p><h3>Cosa devi fare</h3><ol>${sp.fare.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="avAz">${a.riprova?`<button type="button" class="btn" data-riprova="${esc(a.giro)}">Riprova adesso</button>`:''}${a.tecnico&&(a.tecnico.passo||a.tecnico.righe.length)?`<button type="button" class="btn v" data-tec aria-expanded="false">Dettagli tecnici</button>`:''}</div>
+      ${a.tecnico?`<div class="tec" hidden>${a.tecnico.passo?`Si è fermato al passo «${esc(a.tecnico.passo)}»`:''}${a.tecnico.righe.length?`<pre>${esc(a.tecnico.righe.join('\n'))}</pre>`:''}</div>`:''}`
+      :`<p>${esc(a.testo||'')}</p>`;
+    return `<div class="ev ${a.stato}" data-id="${esc(a.id)}"${ap?' data-aperto':''}><button type="button" aria-expanded="${ap}"><b>${esc(a.titolo)}</b><span class="fr" aria-hidden="true">›</span><span class="q">${esc(quandoIt(a.quando))} · ${esc(a.origine||'')}</span></button>${ap?`<div class="ap">${corpo}</div>`:''}</div>`;
+  }).join('');
+}
+function apriAvvisi(apri,id){
+  const l=$('#avvisiLista'),b=$('#avvisiBtn');
+  if(apri&&!$('#ioMenu').hidden)menuIo(false);
+  l.hidden=!apri;b.setAttribute('aria-expanded',apri);
+  if(!apri){clearInterval(av.t);av.t=null;return;}
+  if(id!==undefined)av.aperto=id;
+  disegnaAvvisi();caricaAvvisi();
+  clearInterval(av.t);av.t=setInterval(caricaAvvisi,60000); // mentre è aperta si aggiorna da sola
+  const x=(id&&$(`.ev[data-id="${CSS.escape(id)}"] > button`,l))||$('#avvisiChiudi');x.focus({preventScroll:!id});
+  if(id){const e=$(`.ev[data-id="${CSS.escape(id)}"]`,l);if(e)e.scrollIntoView({block:'nearest'});}
+}
+$('#avvisiBtn').addEventListener('click',e=>{e.stopPropagation();apriAvvisi($('#avvisiLista').hidden);});
+$('#avvisiChiudi').addEventListener('click',()=>{apriAvvisi(false);$('#avvisiBtn').focus();});
+document.addEventListener('click',e=>{if(!$('#avvisiLista').hidden&&!e.target.closest('#avvisiLista,#avvisiBtn'))apriAvvisi(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#avvisiLista').hidden){apriAvvisi(false);$('#avvisiBtn').focus();}});
+$('#avvisiLista').addEventListener('click',async e=>{
+  const t=e.target.closest('.ev > button');
+  if(t){const id=t.parentElement.dataset.id;av.aperto=av.aperto===id?null:id;disegnaAvvisi();$(`.ev[data-id="${CSS.escape(id)}"] > button`).focus();return;}
+  const tec=e.target.closest('[data-tec]');
+  if(tec){const p=$('.tec',tec.closest('.ev'));p.hidden=!p.hidden;tec.setAttribute('aria-expanded',!p.hidden);return;}
+  const r=e.target.closest('[data-riprova]');
+  if(r){r.disabled=true;r.innerHTML='<span class="carica"></span> riparto…';
+    try{await api('POST',`/api/avvisi/${r.dataset.riprova}/riprova`);r.textContent='In corso…';avviso('Ripartito: tra qualche minuto vedi qui il nuovo esito.');}
+    catch(err){r.disabled=false;r.textContent='Riprova adesso';avviso(err.message,true);}}
+});
+// un giro dei controlli ha un avviso per controllo (<giro>-link): la notifica porta il numero del giro
+function trovaAvviso(id){const el=(av.dati&&av.dati.avvisi)||[];const a=el.find(x=>x.id===id)||el.find(x=>String(x.giro)===id&&x.stato==='no');return a?a.id:id;}
 async function avvia(){
   $('#accesso').hidden=true;$('#app').hidden=false;
   $('#ioEmail').textContent=stato.io.email;$('#voceAccessi').hidden=!stato.io.proprietario;
   $('#io').textContent=(stato.io.email||'?').slice(0,2);$('#io').setAttribute('aria-label','Account '+stato.io.email+': manutenzione, notifiche ed esci');
-  vai();statoNotifiche();statoManutenzione();
+  vai();statoNotifiche();statoManutenzione();caricaAvvisi();setInterval(()=>{if(!document.hidden&&$('#avvisiLista').hidden)caricaAvvisi();},5*60000);
 }
 
 // ---------- app installabile e notifiche push ----------
@@ -112,6 +169,9 @@ $('#notifiche').addEventListener('click',async()=>{
 window.addEventListener('hashchange',vai);
 function vai(){
   if(!stato.io)return;
+  // dalle notifiche: #avvisi/<id> apre la lista su quell'avviso e lascia la sezione dov'era
+  const mav=/^#avvisi(?:\/([\w-]{1,40}))?$/.exec(location.hash);
+  if(mav){history.replaceState(null,'',location.pathname+'#'+(stato.sezione||'progetti'));if(!stato.sezione)vai();apriAvvisi(true,mav[1]?trovaAvviso(mav[1]):undefined);return;}
   let s=location.hash.slice(1)||'progetti';
   if(!SEZIONI[s]||(s==='accessi'&&!stato.io.proprietario))s='progetti';
   stato.sezione=s;

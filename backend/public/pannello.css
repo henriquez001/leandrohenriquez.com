@@ -200,6 +200,37 @@ a{color:inherit}
   .bl{grid-column:span calc(var(--cm,2)*6)}
   .pagina{gap:28px 16px}
 }
+/* centro avvisi (C2, scelta di Leandro del 3/12/2026): pulsante nella barra con il numero dei problemi aperti,
+   lista che nasce dal pulsante (apple-motion §7), un avviso si apre sul posto con «cosa è successo, perché, cosa fare» */
+.avBtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:400 15px var(--f);color:var(--ink-2);flex:none}
+.avBtn:hover,.avBtn[aria-expanded=true]{color:var(--ink)}.avBtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.avN{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--rosso);color:#fff;font:600 11px/1 var(--f)}
+.av-lista{position:absolute;right:var(--g);top:calc(100% - 6px);z-index:30;width:min(440px,calc(100vw - 2*var(--g)));max-height:min(72vh,680px);overflow:auto;overscroll-behavior:contain;padding:8px;border-radius:14px;background:var(--carta);border:1px solid var(--riga);box-shadow:0 18px 48px rgba(44,44,43,.14);transform-origin:top right;animation:nasce .28s var(--ease)}
+.avTesta{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 8px}
+.avTesta h2{font-size:22px}
+.avChiudi{width:36px;height:36px;border-radius:50%;border:1px solid var(--ink-3);background:none;cursor:pointer;font-size:13px}
+.avChiudi:hover{border-color:var(--ink)}
+.avNota{padding:4px 10px 12px;font-size:14px;color:var(--ink-2)}
+.ev{border-radius:10px}
+.ev>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:12px 1fr auto;gap:2px 10px;align-items:start;width:100%;min-height:56px;padding:10px;border-radius:10px}
+.ev>button:hover{background:var(--carta-2)}.ev>button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ev>button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);margin-top:7px}
+.ev.no>button::before{background:var(--rosso)}.ev.corso>button::before{background:none;box-shadow:inset 0 0 0 2px var(--ink-2)}.ev.attesa>button::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ev b{font-weight:600;font-size:15px;line-height:1.35}.ev .q{grid-column:2;color:var(--ink-2);font-size:13px}
+.ev .fr{grid-row:1;grid-column:3;color:var(--ink-2);font-size:13px;transition:transform .25s var(--ease)}.ev[data-aperto] .fr{transform:rotate(90deg)}
+.ev[data-aperto]{background:var(--carta-2)}
+.ev .ap{padding:2px 12px 14px 32px;font-size:15px}
+.ev .ap h3{font:500 12px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:12px 0 2px}
+.ev .ap ol{list-style:decimal;padding-left:20px}.ev .ap ol li+li{margin-top:4px}
+.ev .ap .avAz{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ev .ap .btn{min-height:40px;padding:0 18px;font-size:14px}
+.ev .tec{margin-top:10px;font-size:13px;color:var(--ink-2)}
+.ev .tec pre{margin:6px 0 0;padding:8px 10px;background:var(--carta);border:1px solid var(--riga);border-radius:8px;font:400 12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:860px){
+  /* la barra ha la sfocatura, quindi fa da riferimento: la lista parte dalla sua cima e prende tutto lo schermo */
+  .av-lista{position:fixed;inset:0 0 auto 0;height:100vh;height:100dvh;width:auto;max-height:none;border-radius:0;border:0;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 24px);transform-origin:top right}
+  .avChiudi{width:44px;height:44px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (prefers-contrast:more){:root{--ink-2:#4A4A48;--ink-3:#8A8A86;--riga:#8A8A86}.bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-transparency:reduce){.bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}

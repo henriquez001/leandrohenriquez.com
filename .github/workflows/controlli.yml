@@ -143,7 +143,8 @@ jobs:
             }
             if(nuovi.length){core.setOutput('titolo','Sito: qualcosa non va');core.setOutput('testo','Non passa: '+nuovi.join(', ')+'.');}
             else if(risolti.length){core.setOutput('titolo','Sito: tutto a posto');core.setOutput('testo','Tornato a posto: '+risolti.join(', ')+'.');}
-            core.setOutput('link',run);
+            // la notifica apre il centro avvisi del pannello su questo giro, non GitHub
+            core.setOutput('link',`/#avvisi/${context.runId}`);
       - name: Avvisa sul telefono
         if: steps.esito.outputs.titolo != ''
         uses: ./.github/actions/avvisa

@@ -114,6 +114,12 @@ nel repo, non cancellarlo). Lo stato del lavoro e i problemi aperti sono in HAND
   con gli stessi colori e caratteri di `assets/bianco/bianco.css`; i caratteri si copiano da `assets/fonts/` in `backend/public/sito/fonts/`
   a ogni pubblicazione (`npm run tema`, non nel repo). I file `assets/showroom/` non servono più al pannello.
   `backend/public/tema.css` (stile D) non è più caricato.
+  **Centro avvisi** (variante C2 scelta da Leandro il 3/12/2026): pulsante «Avvisi» nella barra con il numero delle cose che non vanno;
+  la lista nasce dal pulsante (a tutto schermo sul telefono) e ogni avviso si apre sul posto con «Cosa è successo / Perché / Cosa devi fare»,
+  «Riprova adesso» e «Dettagli tecnici». Dati da `GET /api/avvisi` (`backend/src/avvisi.js`): ultimi giri delle Actions (niente pull request),
+  per i controlli un avviso solo quando lo stato cambia, righe d'errore prese dal registro, spiegazioni scritte a mano in `spiega()`
+  (un caso nuovo si aggiunge lì); dettagli dei giri finiti tenuti in KV 30 giorni. `POST /api/avvisi/<giro>/riprova` = rerun-failed-jobs.
+  Le notifiche delle Actions aprono `/#avvisi/<giro>` nel pannello, non GitHub. Token del pannello: Actions Read and write + Pull requests Read.
 
 ## Prestazioni dello scroll (problemi già risolti, non reintrodurli)
 - Scroll mappato direttamente, niente molle sullo scroll; scroll-snap nativo CSS.
