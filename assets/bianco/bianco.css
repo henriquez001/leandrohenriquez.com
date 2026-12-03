@@ -211,3 +211,37 @@ body.mini .v{padding:20px}body.mini .app{padding:0;row-gap:16px}body.mini .app f
   .fig{aspect-ratio:4/3}.fig.cut img{max-width:66%}.gal{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* ---- scheda progetto «Racconto» (scelta di Leandro del 3/12/2026, V1 del giro 21): capitoli numerati uno sotto l'altro,
+   il titolo di ogni capitolo si accende parola per parola come le frasi della home; immagini senza filtri ---- */
+.cap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;padding:clamp(56px,9vw,140px) 0 0}
+.cap .eti{grid-column:2/12;font:500 13px/1.4 var(--f);letter-spacing:.04em;color:var(--ink-2);display:flex;gap:14px;align-items:baseline}
+.cap .eti b{font:var(--dw) 13px var(--disp);color:var(--ink)}
+.cap h2{grid-column:2/11;font:var(--dw) clamp(30px,4.4vw,68px)/1.15 var(--disp);letter-spacing:var(--dt);text-wrap:balance}
+.cap .p{grid-column:6/11;font-size:17px;line-height:1.8;color:var(--ink-2);max-width:46ch}
+.cap:nth-of-type(even) h2{grid-column:3/12}
+.cap .im{grid-column:1/-1;display:grid;gap:24px}
+.cap .im figure{margin:0;display:grid;gap:10px;min-width:0;align-content:start}
+.cap .im img{width:100%;height:auto;display:block}
+.cap figcaption{font:400 13px/1.5 var(--f);color:var(--ink-2)}
+.cap .im.largo{grid-column:2/12}
+.cap .im.coppia{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cap .pann{background:var(--c,var(--carta-2));display:grid;place-items:center;padding:clamp(20px,4vw,64px)}
+.cap .pann img{max-height:72vh;width:auto;max-width:100%}
+.cap .chiaro{background:var(--carta-2);padding:clamp(16px,3vw,48px)}
+/* striscia sfogliabile: scorrimento nativo con aggancio, Prec/Succ e frecce (bianco.js) */
+.striscia{grid-column:1/-1;position:relative;min-width:0}
+.striscia .sc{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:0 var(--g) 12px;margin:0 calc(-1 * var(--g));scrollbar-width:thin;overscroll-behavior-x:contain}
+.striscia figure{flex:0 0 auto;scroll-snap-align:start;margin:0;display:grid;gap:8px;min-width:0}
+.striscia img{height:min(46vh,420px);width:auto;display:block;background:var(--carta-2)}
+.striscia.alta img{height:min(70vh,720px)}
+.striscia .cmd{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.striscia .cmd button{min-width:44px;min-height:44px;border:1px solid var(--ink-3);border-radius:999px;padding:0 18px;font:500 14px var(--f);transition:border-color .2s}
+.striscia .cmd button:hover{border-color:var(--ink)}
+.striscia .cmd button:active{transform:scale(.97)}
+.crediti{grid-column:2/12;border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:var(--ink-2);display:grid;gap:4px}
+.crediti b{color:var(--ink);font-weight:500}
+@media (max-width:900px){
+  .cap h2,.cap:nth-of-type(even) h2,.cap .p,.cap .eti,.cap .im.largo,.crediti{grid-column:1/-1}
+  .cap .im.coppia{grid-template-columns:minmax(0,1fr)}
+}

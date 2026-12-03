@@ -71,6 +71,14 @@ function muovi(){ att=false; var H=innerHeight;
   IM.forEach(function(el,i){ var r=el.parentNode.getBoundingClientRect(); if(!r.height||r.bottom<-200||r.top>H+200) return; el.style.translate='0 '+((r.top+r.height/2-H/2)*(i%2?-.06:.06)).toFixed(1)+'px'; });
   if(er) er.style.translate='0 '+(scrollY*-.05).toFixed(1)+'px'; }
 addEventListener('scroll',function(){ if(!att){ att=true; requestAnimationFrame(muovi); } },{passive:true}); muovi();
+/* strisce di immagini nelle schede: Prec e Succ, frecce della tastiera; lo scorrimento resta quello nativo */
+$$('.striscia').forEach(function(s){ var sc=s.querySelector('.sc');
+  function va(dir){ var o=sc.getBoundingClientRect().left, x=sc.scrollLeft, pad=parseFloat(getComputedStyle(sc).scrollPaddingLeft)||0, t=null;
+    [].forEach.call(sc.children,function(e){ var l=e.getBoundingClientRect().left-o+x-pad; if(dir>0&&t===null&&l>x+8) t=l; if(dir<0&&l<x-8) t=l; });
+    if(t!==null) sc.scrollTo({left:t,behavior:document.documentElement.classList.contains('mv')?'smooth':'auto'}); }
+  s.querySelector('.cmd').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) va(+b.dataset.d); });
+  sc.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); va(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); va(-1); } });
+});
 /* cerchio «Apri» sui lavori: segue il puntatore 1 a 1, quello di sistema resta */
 if(fine&&$('.riga,.pross')){ var cur=document.createElement('div'); cur.className='cur'; cur.textContent='Apri'; cur.setAttribute('aria-hidden','true'); document.body.appendChild(cur);
   addEventListener('pointermove',function(e){ cur.style.translate=e.clientX+'px '+e.clientY+'px'; cur.classList.toggle('su',!!e.target.closest('.riga,.pross')); },{passive:true}); }
