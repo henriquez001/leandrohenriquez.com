@@ -17,5 +17,9 @@ else console.log('assets/js/indice.js già aggiornato');
 const app=JSON.parse(fs.readFileSync(path.join(radice,'data/app.json'),'utf8'));
 const errApp=controllaElencoApp(app);
 if(errApp.length){console.error('data/app.json non valido:\n- '+errApp.join('\n- '));process.exit(1);}
+// in manutenzione laboratorio/index.html è la pagina «Presto.» (tools/applica-stile.js): niente riquadri da aggiornare,
+// tornano con le pagine vere quando la manutenzione si spegne
+const man=path.join(radice,'data/manutenzione.json');
+if(fs.existsSync(man)&&JSON.parse(fs.readFileSync(man,'utf8')).attiva===true){console.log('sito in manutenzione: laboratorio/index.html non si tocca');process.exit(0);}
 const labP=path.join(radice,'laboratorio/index.html'),labPrima=fs.readFileSync(labP,'utf8'),lab=inserisciRiquadri(labPrima,app);
 if(lab!==labPrima){fs.writeFileSync(labP,lab);console.log('aggiornato laboratorio/index.html');}else console.log('laboratorio/index.html già aggiornato');

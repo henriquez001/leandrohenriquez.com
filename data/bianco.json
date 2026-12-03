@@ -76,7 +76,50 @@
     "assets/img/oopar/dettaglio.webp",
     "assets/img/oopar/sfera.webp",
     "assets/img/oopar/decoro.webp"
-   ]
+   ],
+   "capitoli": [
+    {
+     "t": "La sfera",
+     "h": "Una sfera cromata, sospesa nel foro centrale.",
+     "p": "Riflette la luce prodotta dal corpo della lampada: è l’idea di sospensione che dà il nome a Oopar, «sopra» in hindi.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/oopar/sfera.webp",
+       "La sfera cromata di Oopar"
+      ]
+     ]
+    },
+    {
+     "t": "Il decoro",
+     "h": "Dentro, un decoro Madhubani retroilluminato.",
+     "p": "Le forme e le decorazioni nascono dall’incrocio tra cultura italiana e indiana.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/oopar/decoro.webp",
+       "Il decoro in stile Madhubani"
+      ]
+     ]
+    },
+    {
+     "t": "La forma",
+     "h": "Una lampada a forma di occhio.",
+     "p": "Nella cultura indiana l’occhio è un simbolo di protezione.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/oopar/laterale.webp",
+       "Oopar di lato"
+      ],
+      [
+       "assets/img/oopar/dettaglio.webp",
+       "Oopar, dettaglio"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Progettata con Rucina Jogani (MIT Institute of Design, Pune) al workshop Pending Cultures 2017 dell’Università di Firenze."
   },
   "one": {
    "gruppo": "ricerca",
@@ -104,14 +147,135 @@
   "andy": {
    "gruppo": "ricerca",
    "categoria": "Prodotto",
-   "con": "In team",
+   "con": "Riccardo Petruzzelli, Alessia Porro",
    "ruolo": "Progetto in team",
    "colore": "#A9C9B5",
    "breve": "Aprire un barattolo in modo agile e rapido, per chiunque.",
    "testo": [
     "Andy, sviluppato in team, è un apriscatole che trasforma lo scomodo e a volte doloroso processo di apertura dei barattoli in un gesto agile e rapido.",
     "Permette a qualunque utente di aprire da solo un barattolo di alluminio, senza rischi."
-   ]
+   ],
+   "anno": "2020",
+   "immagine": "assets/img/andy/colori.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Contesto",
+     "Human Centered Design, laurea magistrale in Design, Firenze"
+    ],
+    [
+     "Misure",
+     "141 × 80 × 55 mm"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "Il problema",
+     "h": "Aprire una lattina può essere scomodo, a volte doloroso.",
+     "p": "Lo storyboard del progetto racconta chi fa fatica: mani che tremano, un polso che fa male, una manovella che non si sa come usare.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/andy/sb1.webp",
+       "Storyboard, tavola 1"
+      ],
+      [
+       "assets/img/andy/sb2.webp",
+       "Storyboard, tavola 2"
+      ],
+      [
+       "assets/img/andy/sb3.webp",
+       "Storyboard, tavola 3"
+      ],
+      [
+       "assets/img/andy/sb4.webp",
+       "Storyboard, tavola 4"
+      ],
+      [
+       "assets/img/andy/sb5.webp",
+       "Storyboard, tavola 5"
+      ],
+      [
+       "assets/img/andy/sb6.webp",
+       "Storyboard, tavola 6"
+      ],
+      [
+       "assets/img/andy/sb7.webp",
+       "Storyboard, tavola 7"
+      ],
+      [
+       "assets/img/andy/sb8.webp",
+       "Storyboard, tavola 8"
+      ],
+      [
+       "assets/img/andy/sb9.webp",
+       "Storyboard, tavola 9"
+      ],
+      [
+       "assets/img/andy/sb10.webp",
+       "Storyboard, tavola 10"
+      ]
+     ]
+    },
+    {
+     "t": "Il gesto",
+     "h": "Un gesto agile e rapido, che chiunque può fare da solo.",
+     "p": "Andy si appoggia sopra il barattolo. Nessun attrezzo da stringere, nessun bordo tagliente da toccare.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/andy/lattina.webp",
+       "Andy appoggiato su una lattina"
+      ],
+      [
+       "assets/img/andy/34.webp",
+       "Andy azzurro, vista di tre quarti",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Dentro",
+     "h": "Il meccanismo sta tutto nel guscio.",
+     "p": "Lo spaccato mostra la molla e la rotella di taglio; l’esploso, tutte le parti una per una.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/andy/spaccato.webp",
+       "Spaccato del meccanismo: molla e rotella di taglio"
+      ],
+      [
+       "assets/img/andy/esploso.webp",
+       "Esploso delle parti di Andy"
+      ]
+     ]
+    },
+    {
+     "t": "Quattro colori",
+     "h": "Azzurro, salvia, salmone e crema.",
+     "p": "La stessa forma in quattro tinte, con il coperchio nero e la scritta «andy» in rilievo.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/andy/alto.webp",
+       "I quattro colori visti dall’alto"
+      ]
+     ]
+    },
+    {
+     "t": "Tavola tecnica",
+     "h": "Le misure, dal disegno del 3 luglio 2020.",
+     "p": "Viste, sezioni e particolari in scala 1:1 e 1:2.",
+     "tipo": "chiaro",
+     "im": [
+      [
+       "assets/img/andy/tavola.webp",
+       "Tavola tecnica di Andy con quote e sezioni"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Progetto in team con Riccardo Petruzzelli e Alessia Porro."
   },
   "otto": {
    "gruppo": "ricerca",
@@ -122,7 +286,121 @@
    "testo": [
     "Il progetto punta a migliorare l’esperienza tra utente e prodotto, lasciando al cliente il controllo totale con la personalizzazione dei singoli componenti.",
     "Si può scegliere anche il tipo di cartuccia, idroprogressiva o standard, per una personalizzazione a 360 gradi."
-   ]
+   ],
+   "anno": "2020",
+   "con": "Riccardo Petruzzelli",
+   "immagine": "assets/img/otto/grip.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Contesto",
+     "Design & Ingegnerizzazione di prodotto, laurea magistrale in Design, Università di Firenze"
+    ],
+    [
+     "Materiale",
+     "Acciaio AISI 316L"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "Il brief",
+     "h": "Il cliente sceglie ogni componente, anche la cartuccia.",
+     "p": "Dagli schizzi: la manopola, l’erogatore decentrato, lo smusso, la domanda sulla cartuccia idroprogressiva.",
+     "tipo": "chiaro",
+     "im": [
+      [
+       "assets/img/otto/schizzi.webp",
+       "Schizzi preliminari di Otto.1"
+      ]
+     ]
+    },
+    {
+     "t": "La cartuccia",
+     "h": "Due modi di aprire l’acqua.",
+     "p": "Con la cartuccia standard da 22 mm flusso e temperatura si regolano in modo indipendente. Con quella idroprogressiva basta ruotare: più il rubinetto è aperto, più l’acqua scorre e più è calda.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/otto/cartuccia.webp",
+       "Dettaglio della manopola con le scritte hot e cold"
+      ]
+     ]
+    },
+    {
+     "t": "Il kit",
+     "h": "Ghiere, leve e manopole intercambiabili, in una scatola.",
+     "p": "Il rubinetto arriva con le parti da combinare: si sceglie la finitura di ogni componente.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/otto/kit.webp",
+       "La scatola del kit con ghiere, leve e manopole in finiture diverse"
+      ]
+     ]
+    },
+    {
+     "t": "Grip e finiture",
+     "h": "Quattro grip, sei finiture.",
+     "p": "Grip esagonale, obliquo, zigrinato e uno in PVD con trama personalizzata. Finiture in acciaio spazzolato naturale e nero, verniciatura a polveri bianca, nera e grigia, PVD color rame.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/otto/grip.webp",
+       "I quattro grip impilati",
+       "scontornata"
+      ],
+      [
+       "assets/img/otto/finiture.webp",
+       "Le finiture nella scatola, da vicino"
+      ]
+     ]
+    },
+    {
+     "t": "La collezione",
+     "h": "Forme familiari, con una nuova identità.",
+     "p": "Nove articoli: monocomando, tre fori, a colonna, a parete, bidet e vasca.",
+     "tipo": "striscia alta",
+     "im": [
+      [
+       "assets/img/otto/linea.webp",
+       "Monocomando alto e basso su fondo scuro"
+      ],
+      [
+       "assets/img/otto/bidet.webp",
+       "Miscelatore bidet nero"
+      ],
+      [
+       "assets/img/otto/3fori.webp",
+       "Lavabo tre fori nero"
+      ],
+      [
+       "assets/img/otto/monocomando.webp",
+       "Monocomando bianco su lavabo blu"
+      ],
+      [
+       "assets/img/otto/vasca.webp",
+       "Gruppo vasca con doccetta"
+      ]
+     ]
+    },
+    {
+     "t": "Tavole tecniche",
+     "h": "Esploso, distinta e quote.",
+     "p": "Acciaio AISI 316L; spazzolato, verniciato a polveri, elettrocolorazione o PVD.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/otto/esploso.webp",
+       "Esploso del miscelatore monocomando"
+      ],
+      [
+       "assets/img/otto/tavola.webp",
+       "Tavole dei miscelatori LM158 e LT112 con quote"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Progetto in coppia con Riccardo Petruzzelli. Docenti: Alessandra Rinaldi, Rocco Furferi, Francesco Buonamici."
   },
   "frank": {
    "gruppo": "ricerca",
