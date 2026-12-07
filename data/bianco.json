@@ -137,11 +137,141 @@
    "gruppo": "ricerca",
    "categoria": "Prodotto e packaging",
    "ruolo": "Prodotto e confezione",
-   "colore": "#E8692A",
+   "colore": "#EEEEEC",
    "breve": "Tutti gli attrezzi per le piante di casa, in una mano.",
    "testo": [
     "Green Hero vuole dare a chi cura le piante in casa un kit con tutto l’occorrente, senza accontentarsi di strumenti di fortuna o di attrezzi che non hanno un vero posto in casa. Il kit è facile da portare e da usare: in una mano sola ci sono tutti gli attrezzi.",
     "Il packaging è semplice: cartone grezzo con qualche stampa. Sul fronte, oltre alle indicazioni degli elementi del kit, strisce bianche che ricordano i lavori in corso; sul retro la filosofia di Green Hero e un QR code che rimanda all’applicazione e ai servizi per gli utenti."
+   ],
+   "anno": "2020",
+   "dati": [
+    [
+     "Contesto",
+     "Laboratorio di Product Design e Metodi per l’Innovazione, laurea magistrale in Design, Firenze"
+    ],
+    [
+     "Misure",
+     "550 × 453 × 154 mm"
+    ],
+    [
+     "Materiali",
+     "HDPE, alluminio pressofuso"
+    ]
+   ],
+   "crediti": "Laboratorio di Product Design e Metodi per l’Innovazione, Università di Firenze, a.a. 2019/2020. Docenti: Stefano Follesa, Marco Marseglia, Federico Rotini.",
+   "scontornata": true,
+   "immagine": "assets/img/green-hero/kit.webp",
+   "capitoli": [
+    {
+     "t": "Otto in uno",
+     "h": "Otto attrezzi, un posto solo.",
+     "p": "Innaffiatoio con bocchetta snodabile, zona per le piantine, zappa con piantasemi, paletta, tappetino per le ginocchia e scatola con setaccio: tutto si aggancia al corpo centrale.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/green-hero/esploso.webp",
+       "Esploso del kit Green Hero"
+      ]
+     ]
+    },
+    {
+     "t": "Come si usa",
+     "h": "Si porta con una mano, si smonta in un gesto.",
+     "p": "L’innaffiatoio si sgancia dal corpo e ha una bocchetta snodabile. La zappa, piantata a terra, libera il cilindro interno: la cavità serve a piantare i semi.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/green-hero/innaffiatoio.webp",
+       "L’innaffiatoio con la bocchetta snodabile"
+      ],
+      [
+       "assets/img/green-hero/attrezzi.webp",
+       "Gli attrezzi staccati dal corpo"
+      ]
+     ]
+    },
+    {
+     "t": "I dettagli",
+     "h": "Corpo in HDPE, attrezzi in alluminio.",
+     "p": "Il corpo è in plastica stampata a iniezione, l’innaffiatoio è soffiato; zappa e paletta sono in alluminio pressofuso, per resistere all’usura e alle intemperie.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/green-hero/d-manico.webp",
+       "Il manico che ruota per far uscire l’innaffiatoio"
+      ],
+      [
+       "assets/img/green-hero/d-fronte.webp",
+       "Il kit visto di fronte"
+      ],
+      [
+       "assets/img/green-hero/d-aggancio.webp",
+       "L’aggancio della maniglia"
+      ],
+      [
+       "assets/img/green-hero/d-paletta.webp",
+       "La paletta nella sua sede"
+      ]
+     ]
+    },
+    {
+     "t": "Il packaging",
+     "h": "Cartone grezzo e qualche stampa.",
+     "p": "Sul fronte gli elementi del kit e strisce bianche che ricordano i lavori in corso; sul retro la filosofia di Green Hero e un QR code che porta all’app e ai servizi per chi lo usa.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/green-hero/scatola.webp",
+       "Il kit dentro la sua confezione",
+       "scontornata"
+      ],
+      [
+       "assets/img/green-hero/fustella.webp",
+       "La fustella della confezione",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Dagli schizzi",
+     "h": "Prima a matita, poi sul render.",
+     "p": "Gli schizzi cercano la forma di zappa e paletta; la revisione del concept segna su un render le funzioni, una per una.",
+     "tipo": "striscia alta",
+     "im": [
+      [
+       "assets/img/green-hero/s1.webp",
+       "Schizzi preliminari del corpo"
+      ],
+      [
+       "assets/img/green-hero/s2.webp",
+       "Schizzi di zappa e paletta"
+      ],
+      [
+       "assets/img/green-hero/s3.webp",
+       "Schizzi del piantasemi"
+      ],
+      [
+       "assets/img/green-hero/s4.webp",
+       "Schizzi della zappa"
+      ],
+      [
+       "assets/img/green-hero/concept.webp",
+       "Revisione del concept, con le funzioni annotate"
+      ]
+     ]
+    },
+    {
+     "t": "Tavola tecnica",
+     "h": "Le quote di massima, dal disegno del 7 luglio 2020.",
+     "p": "Il prodotto completo in scala 1:2: pianta, prospetti e fianchi.",
+     "tipo": "chiaro",
+     "im": [
+      [
+       "assets/img/green-hero/tavola.webp",
+       "Tavola delle quote di massima del kit"
+      ]
+     ]
+    }
    ]
   },
   "andy": {
