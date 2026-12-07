@@ -52,5 +52,8 @@ for(const rel of PAGINE){
    diventa stili/manutenzione.html («Presto.»). Vitrum non sta in stili/, quindi resta com'è. Spenta, il giro sopra rimette le pagine vere. */
 const fMan=path.join(R,'data/manutenzione.json');
 const manutenzione=fs.existsSync(fMan)&&JSON.parse(leggi(fMan)).attiva===true;
-if(manutenzione){const pag=leggi(path.join(dirStili,'manutenzione.html'));for(const rel of PAGINE)scrivi(path.join(R,rel),pag);}
+if(manutenzione){const pag=leggi(path.join(dirStili,'manutenzione.html'));
+  // le parti generate (app del Laboratorio, scritte anche dal pannello) restano nella pagina, chiuse in un <template> che non si vede
+  for(const rel of PAGINE){const abs=path.join(R,rel),reg=fs.existsSync(abs)?regioni(leggi(abs)):[];
+    scrivi(abs,reg.length?pag.replace('</body>',`<template hidden>${reg.map(r=>r[1]).join('\n')}</template>\n</body>`):pag);}}
 console.log(`stile "${nome}" applicato (${cambiati} file cambiati)${manutenzione?', sito in MANUTENZIONE':''}`);
