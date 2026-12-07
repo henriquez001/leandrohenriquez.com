@@ -13,7 +13,11 @@ async function tokenGoogle(email,{aud=CLIENT,exp=Date.now()/1000+600,verified=tr
   return `${h}.${c}.${b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',chiave,new TextEncoder().encode(h+'.'+c)))}`;
 }
 // --- GitHub finto: repo in memoria con commit e ref ---
-const files=new Map([['data/progetti.json',readFileSync(new URL('../../data/progetti.json',import.meta.url),'utf8')],['lavori/oopar/index.html','<html></html>'],['data/app.json',readFileSync(new URL('../../data/app.json',import.meta.url),'utf8')],['laboratorio/index.html',readFileSync(new URL('../../laboratorio/index.html',import.meta.url),'utf8')],['app/peso-cane/index.html','<html></html>'],['lavori/oopar/progetto.json',JSON.stringify({titolo:'Oopar',tappe:[{camera:{},parola:{testo:'Oopar'}}]})]]);
+// Con la manutenzione accesa laboratorio/index.html nella radice è la pagina «Presto.», senza i segnaposto delle app:
+// in quel caso le prove usano la versione dello stile bianco.
+const labRadice=readFileSync(new URL('../../laboratorio/index.html',import.meta.url),'utf8');
+const labVero=labRadice.includes('app:inizio')?labRadice:readFileSync(new URL('../../stili/bianco/laboratorio/index.html',import.meta.url),'utf8');
+const files=new Map([['data/progetti.json',readFileSync(new URL('../../data/progetti.json',import.meta.url),'utf8')],['lavori/oopar/index.html','<html></html>'],['data/app.json',readFileSync(new URL('../../data/app.json',import.meta.url),'utf8')],['laboratorio/index.html',labVero],['app/peso-cane/index.html','<html></html>'],['lavori/oopar/progetto.json',JSON.stringify({titolo:'Oopar',tappe:[{camera:{},parola:{testo:'Oopar'}}]})]]);
 let commits={c0:{tree:'t0',files:new Map(files)}},head='c0',n=0;const blobs={},trees={};
 const R=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json'}});
 let chiamateGC=[],chiamateSito=[],avvii=[],permessoActions=false;
@@ -47,6 +51,7 @@ async function tokenActions({repository='o/r',aud='hl-pannello'}={}){
   const h=b64u(JSON.stringify({alg:'RS256',kid:'g1',typ:'JWT'})),c=b64u(JSON.stringify({iss:'https://token.actions.githubusercontent.com',aud,repository,exp:Date.now()/1000+300}));
   return `${h}.${c}.${b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',kpGH.privateKey,new TextEncoder().encode(h+'.'+c)))}`;
 }
+let gcRifiuti=0;
 async function finto(url,opt={}){
   url=String(url);
   if(url.startsWith('https://fcm.googleapis.com/'))return servizioPush(url,opt);
@@ -54,6 +59,7 @@ async function finto(url,opt={}){
   const m=opt.method||'GET',b=opt.body?JSON.parse(opt.body):null;
   if(url==='https://www.googleapis.com/oauth2/v3/certs')return R({keys:[jwk]});
   if(url.includes('goatcounter.com')){chiamateGC.push(url);assert.equal(opt.headers.authorization,'Bearer gc-segreto');
+    if(gcRifiuti>0){gcRifiuti--;return new Response('{}',{status:429,headers:{'x-rate-limit-reset':'0.01'}});}
     if(url.includes('stats/total'))return R({total:459,total_unique:330,stats:[{day:'2026-10-31',daily:12}]});
     if(url.includes('stats/hits'))return R({hits:[{path:'/',title:'Home',count:312,event:false,stats:[]},{path:'apri-oopar',count:58,event:true,stats:[]}]});
     if(url.includes('stats/toprefs'))return R({stats:[{name:'linkedin.com',count:118},{name:'',count:212}]});
@@ -141,6 +147,10 @@ await prova('app: togliere un\'app toglie anche il suo file',async()=>{const r=a
   assert.equal((await chiama('DELETE','/api/app/timer?base='+r.dati.base,{cookie:cProp})).stato,200);assert.ok(!commits[head].files.has('app/timer/index.html'));assert.doesNotMatch(commits[head].files.get('laboratorio/index.html'),/Timer/);});
 await prova('statistiche: chiave GoatCounter solo lato server',async()=>{const r=await chiama('GET','/api/statistiche?giorni=30',{cookie:cProp});assert.equal(r.stato,200);
   assert.equal(r.dati.totale,459);assert.equal(r.dati.eventi[0].percorso,'apri-oopar');assert.ok(!JSON.stringify(r.dati).includes('gc-segreto'));});
+await prova('statistiche: GoatCounter rifiuta le prime richieste (429), il server riprova e risponde',async()=>{gcRifiuti=2;
+  const r=await chiama('GET','/api/statistiche?giorni=7',{cookie:cProp});assert.equal(r.stato,200);assert.equal(r.dati.totale,459);assert.equal(gcRifiuti,0);});
+await prova('statistiche: GoatCounter sempre occupato, errore chiaro dopo 3 tentativi',async()=>{gcRifiuti=3;
+  const r=await chiama('GET','/api/statistiche?giorni=7',{cookie:cProp});assert.equal(r.stato,502);assert.match(r.dati.errore,/429/);gcRifiuti=0;});
 const iscrizione={endpoint:EP,keys:{p256dh:b64u(uaPub),auth:b64u(authUA)}};
 await prova('notifiche: iscrizione verso un servizio sconosciuto rifiutata',async()=>{
   const r=await chiama('POST','/api/push',{cookie:cProp,corpo:{iscrizione:{...iscrizione,endpoint:'https://cattivo.example/push'}}});assert.equal(r.stato,422);});
