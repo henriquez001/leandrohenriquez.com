@@ -46,6 +46,11 @@ function piede(grandi){return `<footer class="piede">${grandi.map((x,i)=>`<a cla
   <div class="fin"><span>Leandro Henriquez · Industrial designer · Macerata, Italia</span><a href="mailto:${EMAIL}" data-conta="clic-email">${EMAIL}</a><a href="/laboratorio/">Laboratorio</a><a href="/privacy/">Privacy</a><span>Nessun cookie</span></div>
 </footer>`;}
 const P_LAVORI=[['/lavori/','Lavori'],['/contatti/','Parliamo di un progetto','Contatti']],P_ALTRI=[['/contatti/','Parliamo di un progetto','Contatti'],['/studio/','Studio']];
+// dati per Google (scelta del 7/12/2026): chi è, logo e immagine, solo nella home
+const LD=`\n<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[
+  {'@type':'Person','@id':SITO+'/#leandro','name':'Leandro Henriquez','jobTitle':'Industrial designer','url':SITO+'/','image':SITO+'/assets/img/og.jpg',
+   'address':{'@type':'PostalAddress','addressLocality':'Macerata','addressCountry':'IT'},'sameAs':['https://www.linkedin.com/in/leandro-henriquez-57730515b/','https://www.instagram.com/henriquez_leandro/']},
+  {'@type':'WebSite','@id':SITO+'/#sito','url':SITO+'/','name':'Leandro Henriquez','inLanguage':'it','publisher':{'@id':SITO+'/#leandro'},'image':SITO+'/icona-512.png'}]})}</script>`;
 function pagina({file,url,titolo,desc,sez='',nome,corpo,grandi=P_ALTRI,conta=true,indice=true,immagine='/assets/img/og.jpg',classe=''}){
   const html=`<!doctype html>
 <html lang="it">
@@ -63,6 +68,9 @@ ${indice?`<link rel="canonical" href="${SITO}${url}">
 <meta name="twitter:card" content="summary_large_image">`:'<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icona-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icona-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">${url==='/'?LD:''}
 <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/bianco/bianco.css">

@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Pagina di manutenzione (variante A «Presto.», scelta di Leandro del 1/12/2026). Si accende dal pannello:
+<!-- Indicizzabile con canonical verso la home (7/12/2026): con noindex Google toglieva il sito dai risultati.
+     Pagina di manutenzione (variante A «Presto.», scelta di Leandro del 1/12/2026). Si accende dal pannello:
      data/manutenzione.json → {"attiva": true}, poi tools/applica-stile.js la copia al posto di ogni pagina pubblica (Vitrum escluso).
      Ingresso identico al sito (marchio che sale, pannello che scorre via: .intro di assets/bianco/bianco.css). Si modifica qui, a mano. -->
-<title>Leandro Henriquez · Presto online</title>
+<title>Leandro Henriquez · Industrial designer</title>
 <meta name="description" content="Il sito di Leandro Henriquez, industrial designer, è in lavorazione. Torna presto.">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://leandrohenriquez.com/">
+<meta property="og:title" content="Leandro Henriquez · Industrial designer">
+<meta property="og:description" content="Il sito di Leandro Henriquez, industrial designer, è in lavorazione. Torna presto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leandrohenriquez.com/">
+<meta property="og:image" content="https://leandrohenriquez.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icona-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icona-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/bianco/bianco.css">
@@ -32,5 +43,8 @@
   <div class="giu"><span>Il sito è in lavorazione.</span><a href="mailto:henriquez.leandro.a@gmail.com">henriquez.leandro.a@gmail.com</a></div>
 </main>
 <script src="/assets/bianco/bianco.js" defer></script>
+<template hidden><!-- app:inizio (generato da data/app.json) -->
+    <article class="t wide"><div class="k"><span>01 · calcolatore</span><a class="tag on" href="../app/peso-cane/">apri ↗</a></div><h2>Peso futuro del cane</h2><p>Quanto peserà da adulto, partendo dal peso e dall'età di oggi.</p><iframe class="prova" src="../app/peso-cane/?mini=1" title="Peso futuro del cane, prova" loading="lazy"></iframe></article>
+    <!-- app:fine --></template>
 </body>
 </html>
