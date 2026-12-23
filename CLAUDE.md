@@ -71,7 +71,7 @@ nel repo, non cancellarlo). Lo stato del lavoro e i problemi aperti sono in HAND
   Scartati: caratteri pesanti, blocchi di colore, metafore («trovate»), effetti timidi. Codice: `assets/bianco/bianco.css` + `bianco.js`.
   Le pagine in `stili/bianco/` sono GENERATE: `node tools/genera-bianco.js` (da data/progetti.json + data/bianco.json + data/app.json),
   poi `node tools/applica-stile.js` (le pagine le costruisce `tools/bianco.js`, usato anche dall'anteprima delle bozze del pannello); lo fa anche l'Action `stile.yml` a ogni modifica dei dati. Non si modificano a mano.
-  `data/bianco.json` (a mano, per slug): breve, testo, ruolo, esito, cliente, con, gruppo, categoria, colore, immagine, galleria.
+  `data/bianco.json` (a mano, per slug): breve, testo, ruolo, esito, cliente, con, gruppo, categoria, colore, immagine, apertura (solo scheda, 2:1 a tutta larghezza; `immagine` resta per l’elenco Lavori), galleria.
   Il movimento sta tutto sotto `html.mv` (spento con «riduci movimento» e senza JavaScript). Pagine che esistono solo in bianco
   (lavori/, studio/, contatti/, schede) restano nella radice se si torna a un altro stile.
 - **Manutenzione** (scelta di Leandro del 1/12/2026: pagina A «Presto.», interruttore T1): `data/manutenzione.json` `{"attiva": true|false}`
