@@ -13,7 +13,8 @@
     "Il case progettato per Hydra risponde ad alcune necessità di base tipiche di questo tipo di clientela.",
     "È progettato per essere usato in posizione verticale o orizzontale, così chi ne ha bisogno può usarlo come un banchetto. In verticale resta un case unico, innovativo ed esteticamente accattivante.",
     "Il case è stato prodotto ed è stato in vendita online."
-   ]
+   ],
+   "apertura": "assets/img/hydra/apertura.webp"
   },
   "brtw": {
    "gruppo": "aziende",
@@ -42,7 +43,8 @@
     "Con lo studio GanzoDesign, su brief e hardware del cliente, ho disegnato Eddy: un elettrodomestico minimale e pulito, caratteristico ma discreto, portato avanti su varie revisioni fino alla consegna."
    ],
    "anno": "2021",
-   "immagine": "assets/img/baiyun/insieme-2x1.webp",
+   "immagine": "assets/img/baiyun/insieme.webp",
+   "apertura": "assets/img/baiyun/apertura.webp",
    "scontornata": true,
    "dati": [
     [
@@ -118,7 +120,8 @@
    "testo": [
     "In collaborazione con lo studio Bottega Industriale è stato progettato un packaging per l’azienda La Fornace: doveva contenere una bottiglia di olio e una di vino, come confezione regalo in edizione limitata.",
     "Sono state progettate le fustelle e le grafiche coordinate; il progetto è stato poi realizzato dall’azienda."
-   ]
+   ],
+   "apertura": "assets/img/la-fornace/apertura.webp"
   },
   "oopar": {
    "gruppo": "ricerca",
@@ -134,6 +137,7 @@
     "Progettata con Rucina Jogani (MIT Institute of Design, Pune) al workshop Pending Cultures 2017 dell’Università di Firenze, dove ha vinto il primo premio."
    ],
    "immagine": "assets/img/oopar/frontale.webp",
+   "apertura": "assets/img/oopar/apertura.webp",
    "galleria": [
     "assets/img/oopar/laterale.webp",
     "assets/img/oopar/dettaglio.webp",
@@ -194,7 +198,8 @@
    "testo": [
     "Il progetto di tesi ONE è una macchina da caffè che vuole porre un punto di vista diverso su questa categoria di elettrodomestici e cerca di trascendere il concetto di branding legato alla singola macchina.",
     "Le sue caratteristiche la rendono versatile ed eticamente sostenibile."
-   ]
+   ],
+   "apertura": "assets/img/one/apertura.webp"
   },
   "green-hero": {
    "gruppo": "ricerca",
@@ -224,6 +229,7 @@
    "crediti": "Laboratorio di Product Design e Metodi per l’Innovazione, Università di Firenze, a.a. 2019/2020. Docenti: Stefano Follesa, Marco Marseglia, Federico Rotini.",
    "scontornata": true,
    "immagine": "assets/img/green-hero/kit.webp",
+   "apertura": "assets/img/green-hero/apertura.webp",
    "capitoli": [
     {
      "t": "Otto in uno",
@@ -350,6 +356,7 @@
    ],
    "anno": "2020",
    "immagine": "assets/img/andy/colori.webp",
+   "apertura": "assets/img/andy/apertura.webp",
    "scontornata": true,
    "dati": [
     [
@@ -483,6 +490,7 @@
    "anno": "2020",
    "con": "Riccardo Petruzzelli",
    "immagine": "assets/img/otto/grip.webp",
+   "apertura": "assets/img/otto/apertura.webp",
    "scontornata": true,
    "dati": [
     [
@@ -608,7 +616,7 @@
    "con": "Riccardo Petruzzelli",
    "esito": "Progetto d’esame",
    "anno": "2021",
-   "immagine": "assets/img/frank/sulla-scatola-2x1.webp",
+   "immagine": "assets/img/frank/sulla-scatola.webp",
    "apertura": "assets/img/frank/gruppo-2x1.webp",
    "scontornata": true,
    "dati": [
