@@ -31,7 +31,7 @@ const extra=leggi('data/bianco.json').progetti;
 const PR=leggi('data/progetti.json').progetti.filter(p=>p.pubblicato).map(p=>{const x=extra[p.slug]||{};
   return {slug:p.slug,nome:p.nome,tipo:cap(p.tipo),anno:p.anno||x.anno||'',cliente:x.cliente||'',con:x.con||'',ruolo:x.ruolo||'',esito:x.esito||'',
     gruppo:x.gruppo||'',cat:x.categoria||'',col:x.colore||'#F3F3F2',breve:x.breve||p.descrizione||'',testo:x.testo||(p.descrizione?[p.descrizione]:[]),
-    img:'/'+(x.immagine||p.anteprima),cut:x.immagine?!!x.scontornata:/\.png$/i.test(p.anteprima),galleria:(x.galleria||[]).map(g=>'/'+g),
+    img:'/'+(x.immagine||p.anteprima),cut:x.immagine?!!x.scontornata:/\.png$/i.test(p.anteprima),apertura:x.apertura?'/'+x.apertura:'',galleria:(x.galleria||[]).map(g=>'/'+g),
     dati:x.dati||[],capitoli:x.capitoli||[],crediti:x.crediti||'',
     scheda:(p.scheda||[]).filter(v=>!['premio','con'].includes(v.voce))};});
 const chi=p=>[p.cliente?'per '+p.cliente:'',p.con?(p.con==='In team'?'in team':'con '+p.con):''].filter(Boolean).join(' · ');
@@ -138,7 +138,7 @@ PR.forEach((p,i)=>{const nx=PR[(i+1)%PR.length];
   pagina({file:`lavori/${p.slug}/index.html`,url:`/lavori/${p.slug}/`,titolo:`${p.nome}, ${p.tipo.toLowerCase()} · Leandro Henriquez`,desc:(p.testo[0]||p.breve).slice(0,300),sez:'lavori',nome:p.nome,immagine:/\.(jpe?g|png)$/i.test(p.img)?p.img:'/assets/img/og.jpg',
    corpo:`<article class="v prog" style="--c:${p.col}">
 ${testa(['/lavori/','Tutti i lavori','Lavori'],p.nome,esc(p.breve),p.nome.length>9?'lungo':'')}
-<figure class="fig${p.cut?' cut':''}"><img src="${p.img}" alt="${alt(p)}"></figure>
+<figure class="fig${p.cut&&!p.apertura?' cut':''}"><img src="${p.apertura||p.img}" alt="${alt(p)}"></figure>
 <div class="corpo"><dl>${sch.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><div class="testo">${p.testo.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>
 ${p.capitoli.map(capitolo).join('')}${!p.capitoli.length&&p.galleria.length?`<div class="gal">${p.galleria.map(g=>`<figure class="fig"><img src="${g}" alt="${esc(p.nome)}, dettaglio" loading="lazy"></figure>`).join('')}</div>`:''}${p.crediti?`<div class="cap"><p class="crediti"><b>Crediti</b>${esc(p.crediti)}</p></div>`:''}
 <a class="pross" href="/lavori/${nx.slug}/" data-nome="${esc(nx.nome)}" data-conta="apri-${nx.slug}"><small>Progetto successivo</small><b>${esc(nx.nome)} →</b><span>${esc(nx.tipo)}</span></a>
