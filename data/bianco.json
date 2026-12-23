@@ -35,13 +35,76 @@
    "con": "GanzoDesign",
    "ruolo": "Design del prodotto, revisioni fino alla consegna",
    "esito": "Consegnato al cliente",
-   "colore": "#8FD3CF",
+   "colore": "#C7E9E7",
    "breve": "Un design di tendenza, ma non eccessivamente caratteristico.",
    "testo": [
-    "Il progetto è stato sviluppato in collaborazione con lo studio GanzoDesign.",
-    "Su brief e hardware del cliente è stato sviluppato un design di tendenza ma non eccessivamente caratteristico, portando avanti il progetto su varie revisioni di allineamento fino alla consegna."
+    "Il bidone aspiratutto nasce nel mondo anglosassone, dove moquette e pavimenti rustici lo hanno portato dall’industria alle case. Oggi la domanda cresce soprattutto in Cina, ma anche in Giappone e Corea del Sud, con una classe media più vicina alle abitudini occidentali.",
+    "Con lo studio GanzoDesign, su brief e hardware del cliente, ho disegnato Eddy: un elettrodomestico minimale e pulito, caratteristico ma discreto, portato avanti su varie revisioni fino alla consegna."
    ],
-   "anno": "2025"
+   "anno": "2021",
+   "immagine": "assets/img/baiyun/insieme-2x1.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Prodotto",
+     "Eddy, bidone aspiratutto domestico"
+    ],
+    [
+     "Mercato",
+     "Cina, Giappone, Corea del Sud"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "L’approccio",
+     "h": "Pochi stampi, parti semplici, nessuna rinuncia alla solidità.",
+     "p": "Stampi ridotti al minimo, componenti facili da produrre e da montare, parti mobili robuste e removibili, attenzione anche agli usi impropri. Il tutto nel prezzo chiesto dal cliente.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/baiyun/esploso.webp",
+       "Esploso di Eddy: coperchio, motore, fusto e ruote",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Il carattere",
+     "h": "Un tocco di «cute design», senza esagerare.",
+     "p": "Il mercato unisce gusti tradizionali e il «cute design» di ispirazione cartoon: forme morbide, un colore acqua e il nero, niente di più.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/baiyun/d-maniglia.webp",
+       "La maniglia e il marchio BaiYun sul coperchio",
+       "scontornata"
+      ],
+      [
+       "assets/img/baiyun/d-cavo.webp",
+       "Il coperchio con la presa d’aria e il cavo",
+       "scontornata"
+      ],
+      [
+       "assets/img/baiyun/d-fianco.webp",
+       "Il fianco con l’attacco del tubo e il porta accessori",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Il prodotto",
+     "h": "Minimale e pulito, caratteristico ma discreto.",
+     "p": "Eddy mantiene tutte le funzioni di un aspiratutto tradizionale e prova a fare un passo avanti, nell’aspetto e nella tecnica.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/baiyun/bidone.webp",
+       "Eddy con il tubo e la bocchetta"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Progetto sviluppato con lo studio GanzoDesign, Firenze."
   },
   "la-fornace": {
    "gruppo": "aziende",
