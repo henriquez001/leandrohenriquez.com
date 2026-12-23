@@ -535,13 +535,101 @@
   "frank": {
    "gruppo": "ricerca",
    "categoria": "Ricerca",
-   "ruolo": "Progetto",
+   "ruolo": "Concept, prodotto, packaging ed esperienza",
    "colore": "#F0E6D8",
    "breve": "Un personaggio fatto di filiere di scarto diverse.",
    "testo": [
-    "Frank è un progetto sulla consapevolezza sostenibile: un personaggio composto da più filiere, in cui ogni arto viene da una filiera di scarto diversa.",
-    "Montando gli arti, l’utente ascolta la storia delle singole filiere e impara che ogni oggetto e ogni materiale ha una sua storia."
-   ]
+    "Guardando un oggetto, difficilmente ci chiediamo che strada abbia fatto per arrivare fino a noi. Frank prova a raccontarlo in modo semplice, a chi ha tra i 10 e i 35 anni: filiere, ciclo di vita dei materiali, blockchain.",
+    "Frank è un pupazzo che arriva smontato. Ogni arto viene da una filiera di scarto diversa e, quando lo si inserisce, Frank racconta la sua storia: da dove viene il materiale e come è diventato un braccio o una gamba."
+   ],
+   "con": "Riccardo Petruzzelli",
+   "esito": "Progetto d’esame",
+   "anno": "2021",
+   "immagine": "assets/img/frank/sulla-scatola-2x1.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Contesto",
+     "Design per la Sostenibilità, laurea magistrale in Design, Firenze"
+    ],
+    [
+     "Arti",
+     "Bucce d’arancia, carta da macero, plastica porta a porta, macerie edili"
+    ],
+    [
+     "Tecnologia",
+     "Tag NFC negli arti, ricarica USB-C, base magnetica"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "L’idea",
+     "h": "Quattro arti, quattro filiere.",
+     "p": "Il braccio destro nasce dalle bucce d’arancia, la gamba destra dalla carta da macero, il braccio sinistro da una bottiglia raccolta porta a porta, la gamba sinistra dalle macerie di una casa demolita.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/frank/schizzo.webp",
+       "Schizzo di Frank con le misure e il sistema di giunzione degli arti",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Come funziona",
+     "h": "Un arto al suo posto, una storia che parte.",
+     "p": "Ogni arto ha un tag NFC, il corpo un lettore: qualunque arto si inserisca viene riconosciuto e Frank comincia a raccontare. Si ricarica con un cavo USB-C e un magnete lo tiene fermo sulla scatola.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/frank/fronte.webp",
+       "Frank visto di fronte",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/esploso.webp",
+       "Esploso: corpo, braccia e gambe separate",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/fianco.webp",
+       "Frank visto di fianco",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "La scatola",
+     "h": "Si apre a strati e diventa la sua base.",
+     "p": "Si sfila la fascetta, si solleva il primo strato ed esce Frank, che si presenta. Sotto ci sono gli arti, da montare uno alla volta. Alla fine la scatola si richiude e fa da piedistallo.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/frank/scatola-aperta.webp",
+       "La scatola aperta con Frank e il coperchio sagomato",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/scatola-montaggio.webp",
+       "Frank fuori dalla scatola, con gli arti da montare",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Dopo",
+     "h": "Un oggetto che cambia nel tempo.",
+     "p": "Finita l’esperienza, nuovi arti possono raccontare nuove filiere: Frank resta in evoluzione, un personaggio per tante storie diverse.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/frank/folla.webp",
+       "Tanti Frank con arti di colori diversi"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Design per la Sostenibilità, Università di Firenze, a.a. 2020/2021. Docenti: Giuseppe Lotti, Marco Fioravanti. Con Riccardo Petruzzelli."
   }
  }
 }
