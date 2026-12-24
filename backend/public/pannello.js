@@ -415,7 +415,8 @@ function modificaApp(i,fuoco=true){
 let giorni=30;
 async function sezioneStatistiche(){
   let d;
-  try{d=await api('GET',`/api/statistiche?giorni=${giorni}`);}
+  // un secondo tentativo, in silenzio, prima di mostrare l'errore (GoatCounter a volte non risponde alla prima)
+  try{d=await api('GET',`/api/statistiche?giorni=${giorni}`).catch(async e=>{if(e.stato===503||e.stato===401||e.stato===403)throw e;await new Promise(r=>setTimeout(r,1200));return api('GET',`/api/statistiche?giorni=${giorni}`);});}
   catch(e){
     if(e.stato===503){board().innerHTML=tessera('carta intro-p vuoto-t',{c:12,r:3,cm:2,rm:5},`<div class="row"><span class="mono">Pannello · statistiche</span></div><div><h1>Statistiche</h1><p>GoatCounter non è ancora collegato. Servono il codice dell'account e una chiave API di sola lettura: quando ci sono, qui compaiono visite, pagine, provenienza e azioni.</p></div>`);return;}
     throw e;
