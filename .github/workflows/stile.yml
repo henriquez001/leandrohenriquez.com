@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
   pages: write
+  id-token: write   # per l'avviso sul telefono se qualcosa si ferma
 concurrency:
   group: stile-del-sito
   cancel-in-progress: false
@@ -57,3 +58,13 @@ jobs:
           git push
           # un push fatto da questa Action non fa ripartire GitHub Pages da solo: lo si chiede esplicitamente
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages ripartirà al prossimo push"
+      - name: Avvisa sul telefono
+        if: failure()
+        uses: ./.github/actions/avvisa
+        with:
+          titolo: 'Pagine del sito non pubblicate'
+          testo: "La rigenerazione delle pagine si è fermata: il sito resta com'era. Tocca per sapere perché."
+          link: /#avvisi/${{ github.run_id }}
+          pannello: ${{ vars.PANNELLO_URL }}
+          cloudflare-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

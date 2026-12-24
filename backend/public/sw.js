@@ -1,7 +1,7 @@
 /* Service worker del pannello: apre subito l'interfaccia anche con rete lenta e mostra le notifiche push.
    Le risposte di /api/ non vengono mai salvate: i dati arrivano sempre freschi dal server. */
 'use strict';
-const VERSIONE='hl-pannello-7';
+const VERSIONE='hl-pannello-8';
 const GUSCIO=['/','/sito/fonts/outfit-latin-wght-normal.woff2','/sito/fonts/figtree-latin-wght-normal.woff2','/pannello.css','/pannello.js','/manifest.webmanifest','/icona-192.png'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(GUSCIO)).then(()=>self.skipWaiting()));});

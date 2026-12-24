@@ -27,6 +27,12 @@
       <a href="#progetti" data-s="progetti">Progetti</a><a href="#app" data-s="app">App</a><a href="#statistiche" data-s="statistiche">Statistiche</a><a href="#accessi" data-s="accessi" id="voceAccessi" hidden>Accessi</a>
     </nav>
     <span class="manBadge" id="manBadge" hidden>In manutenzione</span>
+    <!-- centro avvisi (variante C2 scelta da Leandro il 3/12/2026): esiti delle Actions spiegati, la lista nasce dal pulsante -->
+    <button class="avBtn" id="avvisiBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="avvisiLista">Avvisi<span class="avN" id="avvisiN" hidden></span></button>
+    <div class="av-lista" id="avvisiLista" role="region" aria-label="Avvisi del sito" hidden>
+      <div class="avTesta"><h2>Avvisi</h2><button type="button" class="avChiudi" id="avvisiChiudi" aria-label="Chiudi gli avvisi">✕</button></div>
+      <div id="avvisiCorpo"></div>
+    </div>
     <a class="sito" href="https://leandrohenriquez.com/" target="_blank" rel="noopener">Vedi il sito ↗</a>
     <button class="io" id="io" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ioMenu">··</button>
     <!-- menu dell'account: nasce dal pulsante che lo apre -->

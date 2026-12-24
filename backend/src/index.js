@@ -5,6 +5,7 @@ import {verificaGoogle,puoEntrare,creaSessione,chiudiSessione,leggiSessione,elen
 import {statistiche} from './stats.js';
 import {chiaveServer,iscrivi,disiscrivi,invia,verificaActions} from './push.js';
 import {anteprima} from './anteprima.js';
+import {elencoAvvisi,riprova} from './avvisi.js';
 import schema from '../../tools/schema.js';
 const {SLUG,controllaVoce,controllaIndice,controllaPagina,generaIndiceJS,controllaApp,controllaElencoApp,inserisciRiquadri}=schema;
 
@@ -237,6 +238,13 @@ export function crea({fetchImpl}={}){
     await env.ACCESSI.put('portfolio',by);await env.ACCESSI.put('portfolio-info',JSON.stringify(info));
     return json(info);
   },{libera:true});
+
+  // --- centro avvisi (C2, scelta di Leandro del 3/12/2026): esiti delle Actions spiegati in italiano, senza aprire GitHub ---
+  R('GET','/api/avvisi',async(req,env)=>{
+    const m=await new GitHub(env,f).leggiJSON(MANUTENZIONE).catch(()=>null);
+    return json(await elencoAvvisi(env,f,{manutenzione:!!(m&&m.attiva===true)}));
+  });
+  R('POST','/api/avvisi/:giro/riprova',async(req,env,s,{giro})=>{await riprova(env,f,giro);return json({ok:true},202);});
 
   // --- notifiche push: ognuno iscrive i propri dispositivi; gli avvisi del sito vanno al proprietario ---
   R('GET','/api/push',async(req,env)=>json({chiave:(await chiaveServer(env)).pub}));

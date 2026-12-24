@@ -12,10 +12,13 @@ async function tokenGoogle(email,{aud=CLIENT,exp=Date.now()/1000+600,verified=tr
   const h=b64u(JSON.stringify({alg:'RS256',kid:'k1',typ:'JWT'})),c=b64u(JSON.stringify({iss:'https://accounts.google.com',aud,email,email_verified:verified,exp}));
   return `${h}.${c}.${b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',chiave,new TextEncoder().encode(h+'.'+c)))}`;
 }
+// il Laboratorio con i segnaposto delle app: con la manutenzione accesa quello nella radice è la pagina «Presto.»
+function labVero(){const t=readFileSync(new URL('../../laboratorio/index.html',import.meta.url),'utf8');return t.includes('app:inizio')?t:readFileSync(new URL('../../stili/classico/laboratorio/index.html',import.meta.url),'utf8');}
 // --- GitHub finto: repo in memoria con commit e ref ---
-const files=new Map([['data/progetti.json',readFileSync(new URL('../../data/progetti.json',import.meta.url),'utf8')],['lavori/oopar/index.html','<html></html>'],['data/app.json',readFileSync(new URL('../../data/app.json',import.meta.url),'utf8')],['laboratorio/index.html',readFileSync(new URL('../../laboratorio/index.html',import.meta.url),'utf8')],['app/peso-cane/index.html','<html></html>'],['lavori/oopar/progetto.json',JSON.stringify({titolo:'Oopar',tappe:[{camera:{},parola:{testo:'Oopar'}}]})]]);
+const files=new Map([['data/progetti.json',readFileSync(new URL('../../data/progetti.json',import.meta.url),'utf8')],['lavori/oopar/index.html','<html></html>'],['data/app.json',readFileSync(new URL('../../data/app.json',import.meta.url),'utf8')],['laboratorio/index.html',labVero()],['app/peso-cane/index.html','<html></html>'],['lavori/oopar/progetto.json',JSON.stringify({titolo:'Oopar',tappe:[{camera:{},parola:{testo:'Oopar'}}]})]]);
 let commits={c0:{tree:'t0',files:new Map(files)}},head='c0',n=0;const blobs={},trees={};
 const R=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json'}});
+let fintoActions=null;
 let chiamateGC=[],chiamateSito=[],avvii=[],permessoActions=false;
 // --- notifiche: chiave VAPID del server, telefono finto (chiavi ECDH + auth) e GitHub Actions finto (OIDC) ---
 const vapid=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
@@ -50,6 +53,7 @@ async function tokenActions({repository='o/r',aud='hl-pannello'}={}){
 async function finto(url,opt={}){
   url=String(url);
   if(url.startsWith('https://fcm.googleapis.com/'))return servizioPush(url,opt);
+  if(fintoActions){const r=fintoActions(url,opt);if(r)return r;}
   if(url==='https://token.actions.githubusercontent.com/.well-known/jwks')return R({keys:[jwkGH]});
   const m=opt.method||'GET',b=opt.body?JSON.parse(opt.body):null;
   if(url==='https://www.googleapis.com/oauth2/v3/certs')return R({keys:[jwk]});
@@ -246,5 +250,57 @@ await prova('manutenzione: spenta se il file manca, si accende e si spegne con u
   assert.deepEqual(JSON.parse(commits[head].files.get('data/manutenzione.json')),{attiva:true});assert.match(commits[head].msg,/manutenzione/);
   assert.equal((await chiama('GET','/api/manutenzione',{cookie:cProp})).dati.attiva,true);
   await chiama('PUT','/api/manutenzione',{cookie:cProp,corpo:{attiva:false}});assert.equal((await chiama('GET','/api/manutenzione',{cookie:cProp})).dati.attiva,false);});
+// --- centro avvisi: giri delle Actions finti, con i registri veri del 30/11 e del 3/12 ---
+const LOG_LINK=`2026-12-03T05:31:42.4018278Z \x1b[36;1m  git diff --exit-code || { echo "::error::file generati non aggiornati: lancia node tools/genera-indice.js"; exit 1; }\x1b[0m
+2026-12-03T05:31:42.5420161Z Error: segnaposto delle app non trovati in laboratorio/index.html
+2026-12-03T05:31:42.5457992Z ##[error]Process completed with exit code 1.`;
+const LOG_404=`2026-11-30T11:38:19.1457168Z \x1b[36;1m  echo "$SITO$p → $codice"\x1b[0m
+2026-11-30T11:38:19.4194777Z https://leandrohenriquez.com/ → 404
+2026-11-30T11:38:19.6057508Z https://leandrohenriquez.com/lavori/oopar/ → 404
+2026-11-30T11:38:19.6778271Z ##[warning]http non porta a https (spunta Enforce HTTPS in Settings → Pages)
+2026-11-30T11:38:19.7241339Z ##[error]Process completed with exit code 1.`;
+const giro=(id,name,event,conclusion,quando,status='completed')=>({id,name,event,status,conclusion,updated_at:quando,created_at:quando,display_title:'Prova '+id});
+const job=(id,name,conclusion,passoFermo)=>({id,name,conclusion,steps:passoFermo?[{name:'Set up job',conclusion:'success'},{name:passoFermo,conclusion:'failure'}]:[]});
+const GIRI=[giro(9,'Controlli del sito','schedule','failure','2026-12-03T05:31:35Z'),giro(8,'Pannello','push','success','2026-12-01T17:01:48Z'),
+  giro(7,'Controlli del sito','schedule','success','2026-12-01T19:20:17Z'),giro(6,'Controlli del sito','pull_request','failure','2026-12-01T10:00:00Z'),
+  giro(5,'Controlli del sito','schedule','failure','2026-11-30T12:38:00Z'),giro(4,'Controlli del sito','schedule','failure','2026-11-30T11:38:15Z'),
+  giro(3,'Controlli del sito','schedule','success','2026-11-29T10:00:00Z'),giro(2,'Stile del sito','push','failure','2026-11-28T10:00:00Z')];
+const JOBS={9:[job(91,'Sito raggiungibile','success'),job(92,'Link rotti','failure','File generati aggiornati'),job(93,'Velocità','skipped'),job(94,'Avviso','success')],
+  7:[job(71,'Sito raggiungibile','success'),job(72,'Link rotti','success')],5:[job(51,'Sito raggiungibile','failure','Le pagine principali rispondono con HTTPS valido')],
+  4:[job(41,'Sito raggiungibile','failure','Le pagine principali rispondono con HTTPS valido'),job(42,'Link rotti','skipped')],3:[job(31,'Sito raggiungibile','success')],
+  2:[job(21,'applica','failure','Applica lo stile')]};
+const LOGS={92:LOG_LINK,41:LOG_404,51:LOG_404,21:'Error: progetto senza nome'};
+let permessoLettura=true,chiamateLog=0,riprovati=[];
+fintoActions=(url,opt={})=>{
+  const p=String(url).replace('https://api.github.com/repos/o/r/','');
+  if(p.startsWith('actions/runs?'))return permessoLettura?R({workflow_runs:GIRI}):R({message:'Resource not accessible by personal access token'},403);
+  let m=/^actions\/runs\/(\d+)\/jobs/.exec(p);if(m)return R({jobs:JOBS[m[1]]||[]});
+  m=/^actions\/jobs\/(\d+)\/logs$/.exec(p);if(m){chiamateLog++;return new Response(LOGS[m[1]]||'',{status:200});}
+  if(p.startsWith('pulls?'))return R([{number:56,title:'Schede progetto «Racconto»',draft:true,updated_at:'2026-12-03T09:55:00Z'}]);
+  m=/^actions\/runs\/(\d+)\/rerun-failed-jobs$/.exec(p);if(m&&opt.method==='POST'){if(!permessoActions)return R({},403);riprovati.push(m[1]);return new Response(null,{status:201});}
+  return null;
+};
+await prova('avvisi: solo dopo l\'accesso',async()=>{assert.equal((await chiama('GET','/api/avvisi')).stato,401);});
+await prova('avvisi: senza il permesso Actions lo dice in italiano',async()=>{permessoLettura=false;const r=await chiama('GET','/api/avvisi',{cookie:cProp});permessoLettura=true;
+  assert.equal(r.stato,200);assert.equal(r.dati.permesso,false);assert.match(r.dati.messaggio,/Actions: Read/);});
+await prova('avvisi: un avviso quando un controllo si rompe e quando torna a posto, spiegato in italiano',async()=>{
+  assert.equal((await chiama('PUT','/api/manutenzione',{cookie:cProp,corpo:{attiva:true}})).stato,200);
+  const r=await chiama('GET','/api/avvisi',{cookie:cProp});assert.equal(r.stato,200,JSON.stringify(r.dati));const a=r.dati.avvisi;
+  const tit=a.map(x=>x.titolo);
+  assert.equal(tit.filter(t=>t==='Sito raggiungibile: non passa').length,1,'due giri rossi di fila = un avviso solo');
+  assert.ok(tit.includes('Sito raggiungibile: di nuovo a posto'));assert.ok(tit.includes('Link rotti: non passa'));
+  assert.ok(!a.some(x=>x.giro===6),'i giri delle pull request non contano');assert.deepEqual(a.map(x=>x.quando),[...a.map(x=>x.quando)].sort().reverse(),'il più recente in alto');
+  const g=a.find(x=>x.titolo==='Sito raggiungibile: non passa');assert.match(g.spiegazione.successo,/pagina non trovata/);assert.match(g.spiegazione.fare.join(' '),/Public/);
+  assert.deepEqual(g.tecnico.righe.slice(0,2),['https://leandrohenriquez.com/ → 404','https://leandrohenriquez.com/lavori/oopar/ → 404']);
+  const l=a.find(x=>x.titolo==='Link rotti: non passa');assert.match(l.spiegazione.perche,/manutenzione/);assert.equal(l.tecnico.passo,'File generati aggiornati');
+  assert.ok(l.tecnico.righe.includes('Error: segnaposto delle app non trovati in laboratorio/index.html'));assert.ok(!l.tecnico.righe.some(x=>/echo/.test(x)),'niente righe di codice');
+  assert.ok(tit.includes('Pannello aggiornato'));assert.ok(tit.includes('Pagine del sito non pubblicate'));
+  assert.ok(a.some(x=>x.stato==='attesa'&&/Racconto/.test(x.titolo)));
+  assert.equal(r.dati.problemi,2,'Link rotti e pagine del sito');});
+await prova('avvisi: i registri di un giro finito si leggono una volta sola',async()=>{const prima=chiamateLog;await chiama('GET','/api/avvisi',{cookie:cProp});assert.equal(chiamateLog,prima);});
+await prova('avvisi: riprova chiede il permesso giusto, poi fa ripartire solo il giro',async()=>{permessoActions=false;
+  const r=await chiama('POST','/api/avvisi/9/riprova',{cookie:cProp});assert.equal(r.stato,403);assert.match(r.dati.errore,/Read and write/);permessoActions=true;
+  assert.equal((await chiama('POST','/api/avvisi/9/riprova',{cookie:cProp})).stato,202);assert.deepEqual(riprovati,['9']);
+  assert.equal((await chiama('POST','/api/avvisi/..%2Fx/riprova',{cookie:cProp})).stato,400);});
 await prova('uscita cancella il cookie',async()=>{const r=await chiama('POST','/api/uscita',{cookie:cProp});assert.equal(r.cookie,'hl_sessione=');});
 console.log(`\n${ok} prove superate`);

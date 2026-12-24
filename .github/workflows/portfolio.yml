@@ -82,8 +82,8 @@ jobs:
         uses: ./.github/actions/avvisa
         with:
           titolo: 'Portfolio PDF non aggiornato'
-          testo: 'La generazione o il caricamento nel pannello si è fermato: apri i dettagli.'
-          link: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          testo: 'La generazione o il caricamento si è fermato: tocca per sapere perché.'
+          link: /#avvisi/${{ github.run_id }}
           pannello: ${{ vars.PANNELLO_URL }}
           cloudflare-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
