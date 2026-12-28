@@ -14,7 +14,91 @@
     "È progettato per essere usato in posizione verticale o orizzontale, così chi ne ha bisogno può usarlo come un banchetto. In verticale resta un case unico, innovativo ed esteticamente accattivante.",
     "Il case è stato prodotto ed è stato in vendita online."
    ],
-   "apertura": "assets/img/hydra/apertura.webp"
+   "apertura": "assets/img/hydra/apertura.webp",
+   "dati": [
+    [
+     "Radiatore",
+     "Fino a 360 mm"
+    ],
+    [
+     "Dischi",
+     "Quattro, HDD o SSD"
+    ],
+    [
+     "Frontale",
+     "USB 3.0, pulsante da 16 mm, vano da 5,25″"
+    ],
+    [
+     "Piedini",
+     "Lavorati a controllo numerico, con O-ring antiscivolo"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "Due posizioni",
+     "h": "In piedi, o sdraiato come un banchetto.",
+     "p": "Lo stesso case si usa in due modi: in verticale, con il fianco aperto, oppure in orizzontale, come banco di prova per chi ne ha bisogno.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/hydra/verticale.webp",
+       "In verticale"
+      ],
+      [
+       "assets/img/hydra/orizzontale.webp",
+       "In orizzontale, dal frontale"
+      ]
+     ]
+    },
+    {
+     "t": "L’interno",
+     "h": "I componenti restano a vista.",
+     "p": "La scheda madre è montata al contrario, così le schede video si vedono. Il fianco si apre davanti all’impianto a liquido, il radiatore sta dietro la griglia frontale.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/hydra/fianco.webp",
+       "Il fianco aperto, con l’impianto a liquido"
+      ]
+     ]
+    },
+    {
+     "t": "I dettagli",
+     "h": "Ogni cosa ha il suo posto.",
+     "p": "Dall’altro lato ci sono i supporti per quattro dischi e uno spazio dedicato ai cavi. Il marchio è ritagliato nel pannello, i piedini sono lavorati a controllo numerico.",
+     "tipo": "striscia alta",
+     "im": [
+      [
+       "assets/img/hydra/dischi.webp",
+       "L’altro lato, con i dischi e lo spazio per i cavi"
+      ],
+      [
+       "assets/img/hydra/vuoto.webp",
+       "La struttura senza componenti"
+      ],
+      [
+       "assets/img/hydra/cassetto.webp",
+       "Il marchio ritagliato nel pannello"
+      ]
+     ]
+    },
+    {
+     "t": "Il prodotto",
+     "h": "Dal progetto al prodotto.",
+     "p": "Il case è stato realizzato ed è stato in vendita online.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/hydra/foto.webp",
+       "Il case prodotto, in fotografia"
+      ],
+      [
+       "assets/img/hydra/foto-dettaglio.webp",
+       "Il fianco con il marchio, in fotografia"
+      ]
+     ]
+    }
+   ]
   },
   "brtw": {
    "gruppo": "aziende",
@@ -121,7 +205,53 @@
     "In collaborazione con lo studio Bottega Industriale è stato progettato un packaging per l’azienda La Fornace: doveva contenere una bottiglia di olio e una di vino, come confezione regalo in edizione limitata.",
     "Sono state progettate le fustelle e le grafiche coordinate; il progetto è stato poi realizzato dall’azienda."
    ],
-   "apertura": "assets/img/la-fornace/apertura.webp"
+   "apertura": "assets/img/la-fornace/apertura.webp",
+   "capitoli": [
+    {
+     "t": "La confezione",
+     "h": "Si porta per il manico, si apre a due ante.",
+     "p": "Una scatola di cartone naturale con il manico in corda. Le due ante si incastrano una nell’altra e, aperte, mostrano le bottiglie.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/la-fornace/chiusa.webp",
+       "La confezione chiusa, con la scatola scura"
+      ],
+      [
+       "assets/img/la-fornace/aperta.webp",
+       "La confezione aperta, con le due ante"
+      ]
+     ]
+    },
+    {
+     "t": "L’interno",
+     "h": "Il vino sul chiaro, l’olio sullo scuro.",
+     "p": "Un divisorio separa le due bottiglie. Il fondo cambia da un lato all’altro: chiaro sotto il vino, scuro sotto l’olio.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/la-fornace/interno.webp",
+       "Le due bottiglie ai lati del divisorio"
+      ]
+     ]
+    },
+    {
+     "t": "Le grafiche",
+     "h": "Lo stesso disegno, dal cartone alle etichette.",
+     "p": "L’edificio della Fornace torna sulla scatola e sulle due bottiglie. Cambiano solo i colori: chiaro su nero per il vino, verde su avorio per l’olio.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/la-fornace/etichetta-vino.webp",
+       "L’etichetta del vino"
+      ],
+      [
+       "assets/img/la-fornace/etichetta-olio.webp",
+       "L’etichetta dell’olio"
+      ]
+     ]
+    }
+   ]
   },
   "oopar": {
    "gruppo": "ricerca",
