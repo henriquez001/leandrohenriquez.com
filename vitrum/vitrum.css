@@ -79,7 +79,7 @@ section{padding-block:clamp(56px,8vw,120px)}
 .seg button[aria-pressed="true"]{color:var(--text);font-weight:600}
 .panel .row{display:flex;justify-content:space-between;font:12.5px var(--f-mono);color:var(--muted)}
 .panel .row b{color:var(--text);font-weight:500}
-@media (max-width:860px){.panel{display:none}.hero::after{background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,rgba(10,10,10,.78) 45%,var(--app) 100%)}}
+@media (max-width:860px){.panel{display:none}.hero::after{content:none}.hero-txt{padding-top:330px}.hero-img{top:-44px;height:62%;object-position:100% 50%;-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}}
 
 /* Passi: sono i cinque passi dell'app, nell'ordine dell'isola */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
