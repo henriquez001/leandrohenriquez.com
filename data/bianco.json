@@ -13,7 +13,8 @@
     "Il case progettato per Hydra risponde ad alcune necessità di base tipiche di questo tipo di clientela.",
     "È progettato per essere usato in posizione verticale o orizzontale, così chi ne ha bisogno può usarlo come un banchetto. In verticale resta un case unico, innovativo ed esteticamente accattivante.",
     "Il case è stato prodotto ed è stato in vendita online."
-   ]
+   ],
+   "apertura": "assets/img/hydra/apertura.webp"
   },
   "brtw": {
    "gruppo": "aziende",
@@ -35,13 +36,77 @@
    "con": "GanzoDesign",
    "ruolo": "Design del prodotto, revisioni fino alla consegna",
    "esito": "Consegnato al cliente",
-   "colore": "#8FD3CF",
+   "colore": "#C7E9E7",
    "breve": "Un design di tendenza, ma non eccessivamente caratteristico.",
    "testo": [
-    "Il progetto è stato sviluppato in collaborazione con lo studio GanzoDesign.",
-    "Su brief e hardware del cliente è stato sviluppato un design di tendenza ma non eccessivamente caratteristico, portando avanti il progetto su varie revisioni di allineamento fino alla consegna."
+    "Il bidone aspiratutto nasce nel mondo anglosassone, dove moquette e pavimenti rustici lo hanno portato dall’industria alle case. Oggi la domanda cresce soprattutto in Cina, ma anche in Giappone e Corea del Sud, con una classe media più vicina alle abitudini occidentali.",
+    "Con lo studio GanzoDesign, su brief e hardware del cliente, ho disegnato Eddy: un elettrodomestico minimale e pulito, caratteristico ma discreto, portato avanti su varie revisioni fino alla consegna."
    ],
-   "anno": "2025"
+   "anno": "2021",
+   "immagine": "assets/img/baiyun/insieme.webp",
+   "apertura": "assets/img/baiyun/apertura.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Prodotto",
+     "Eddy, bidone aspiratutto domestico"
+    ],
+    [
+     "Mercato",
+     "Cina, Giappone, Corea del Sud"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "L’approccio",
+     "h": "Pochi stampi, parti semplici, nessuna rinuncia alla solidità.",
+     "p": "Stampi ridotti al minimo, componenti facili da produrre e da montare, parti mobili robuste e removibili, attenzione anche agli usi impropri. Il tutto nel prezzo chiesto dal cliente.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/baiyun/esploso.webp",
+       "Esploso di Eddy: coperchio, motore, fusto e ruote",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Il carattere",
+     "h": "Un tocco di «cute design», senza esagerare.",
+     "p": "Il mercato unisce gusti tradizionali e il «cute design» di ispirazione cartoon: forme morbide, un colore acqua e il nero, niente di più.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/baiyun/d-maniglia.webp",
+       "La maniglia e il marchio BaiYun sul coperchio",
+       "scontornata"
+      ],
+      [
+       "assets/img/baiyun/d-cavo.webp",
+       "Il coperchio con la presa d’aria e il cavo",
+       "scontornata"
+      ],
+      [
+       "assets/img/baiyun/d-fianco.webp",
+       "Il fianco con l’attacco del tubo e il porta accessori",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Il prodotto",
+     "h": "Minimale e pulito, caratteristico ma discreto.",
+     "p": "Eddy mantiene tutte le funzioni di un aspiratutto tradizionale e prova a fare un passo avanti, nell’aspetto e nella tecnica.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/baiyun/bidone.webp",
+       "Eddy con il tubo e la bocchetta"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Progetto sviluppato con lo studio GanzoDesign, Firenze."
   },
   "la-fornace": {
    "gruppo": "aziende",
@@ -55,7 +120,8 @@
    "testo": [
     "In collaborazione con lo studio Bottega Industriale è stato progettato un packaging per l’azienda La Fornace: doveva contenere una bottiglia di olio e una di vino, come confezione regalo in edizione limitata.",
     "Sono state progettate le fustelle e le grafiche coordinate; il progetto è stato poi realizzato dall’azienda."
-   ]
+   ],
+   "apertura": "assets/img/la-fornace/apertura.webp"
   },
   "oopar": {
    "gruppo": "ricerca",
@@ -71,6 +137,7 @@
     "Progettata con Rucina Jogani (MIT Institute of Design, Pune) al workshop Pending Cultures 2017 dell’Università di Firenze, dove ha vinto il primo premio."
    ],
    "immagine": "assets/img/oopar/frontale.webp",
+   "apertura": "assets/img/oopar/apertura.webp",
    "galleria": [
     "assets/img/oopar/laterale.webp",
     "assets/img/oopar/dettaglio.webp",
@@ -131,7 +198,8 @@
    "testo": [
     "Il progetto di tesi ONE è una macchina da caffè che vuole porre un punto di vista diverso su questa categoria di elettrodomestici e cerca di trascendere il concetto di branding legato alla singola macchina.",
     "Le sue caratteristiche la rendono versatile ed eticamente sostenibile."
-   ]
+   ],
+   "apertura": "assets/img/one/apertura.webp"
   },
   "green-hero": {
    "gruppo": "ricerca",
@@ -161,6 +229,7 @@
    "crediti": "Laboratorio di Product Design e Metodi per l’Innovazione, Università di Firenze, a.a. 2019/2020. Docenti: Stefano Follesa, Marco Marseglia, Federico Rotini.",
    "scontornata": true,
    "immagine": "assets/img/green-hero/kit.webp",
+   "apertura": "assets/img/green-hero/apertura.webp",
    "capitoli": [
     {
      "t": "Otto in uno",
@@ -287,6 +356,7 @@
    ],
    "anno": "2020",
    "immagine": "assets/img/andy/colori.webp",
+   "apertura": "assets/img/andy/apertura.webp",
    "scontornata": true,
    "dati": [
     [
@@ -420,6 +490,7 @@
    "anno": "2020",
    "con": "Riccardo Petruzzelli",
    "immagine": "assets/img/otto/grip.webp",
+   "apertura": "assets/img/otto/apertura.webp",
    "scontornata": true,
    "dati": [
     [
@@ -535,13 +606,102 @@
   "frank": {
    "gruppo": "ricerca",
    "categoria": "Ricerca",
-   "ruolo": "Progetto",
+   "ruolo": "Concept, prodotto, packaging ed esperienza",
    "colore": "#F0E6D8",
    "breve": "Un personaggio fatto di filiere di scarto diverse.",
    "testo": [
-    "Frank è un progetto sulla consapevolezza sostenibile: un personaggio composto da più filiere, in cui ogni arto viene da una filiera di scarto diversa.",
-    "Montando gli arti, l’utente ascolta la storia delle singole filiere e impara che ogni oggetto e ogni materiale ha una sua storia."
-   ]
+    "Guardando un oggetto, difficilmente ci chiediamo che strada abbia fatto per arrivare fino a noi. Frank prova a raccontarlo in modo semplice, a chi ha tra i 10 e i 35 anni: filiere, ciclo di vita dei materiali, blockchain.",
+    "Frank è un pupazzo che arriva smontato. Ogni arto viene da una filiera di scarto diversa e, quando lo si inserisce, Frank racconta la sua storia: da dove viene il materiale e come è diventato un braccio o una gamba."
+   ],
+   "con": "Riccardo Petruzzelli",
+   "esito": "Progetto d’esame",
+   "anno": "2021",
+   "immagine": "assets/img/frank/sulla-scatola.webp",
+   "apertura": "assets/img/frank/gruppo-2x1.webp",
+   "scontornata": true,
+   "dati": [
+    [
+     "Contesto",
+     "Design per la Sostenibilità, laurea magistrale in Design, Firenze"
+    ],
+    [
+     "Arti",
+     "Bucce d’arancia, carta da macero, plastica porta a porta, macerie edili"
+    ],
+    [
+     "Tecnologia",
+     "Tag NFC negli arti, ricarica USB-C, base magnetica"
+    ]
+   ],
+   "capitoli": [
+    {
+     "t": "L’idea",
+     "h": "Quattro arti, quattro filiere.",
+     "p": "Il braccio destro nasce dalle bucce d’arancia, la gamba destra dalla carta da macero, il braccio sinistro da una bottiglia raccolta porta a porta, la gamba sinistra dalle macerie di una casa demolita.",
+     "tipo": "pannello",
+     "im": [
+      [
+       "assets/img/frank/schizzo.webp",
+       "Schizzo di Frank con le misure e il sistema di giunzione degli arti",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Come funziona",
+     "h": "Un arto al suo posto, una storia che parte.",
+     "p": "Ogni arto ha un tag NFC, il corpo un lettore: qualunque arto si inserisca viene riconosciuto e Frank comincia a raccontare. Si ricarica con un cavo USB-C e un magnete lo tiene fermo sulla scatola.",
+     "tipo": "striscia",
+     "im": [
+      [
+       "assets/img/frank/fronte.webp",
+       "Frank visto di fronte",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/esploso.webp",
+       "Esploso: corpo, braccia e gambe separate",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/fianco.webp",
+       "Frank visto di fianco",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "La scatola",
+     "h": "Si apre a strati e diventa la sua base.",
+     "p": "Si sfila la fascetta, si solleva il primo strato ed esce Frank, che si presenta. Sotto ci sono gli arti, da montare uno alla volta. Alla fine la scatola si richiude e fa da piedistallo.",
+     "tipo": "coppia",
+     "im": [
+      [
+       "assets/img/frank/scatola-aperta.webp",
+       "La scatola aperta con Frank e il coperchio sagomato",
+       "scontornata"
+      ],
+      [
+       "assets/img/frank/scatola-montaggio.webp",
+       "Frank fuori dalla scatola, con gli arti da montare",
+       "scontornata"
+      ]
+     ]
+    },
+    {
+     "t": "Dopo",
+     "h": "Un oggetto che cambia nel tempo.",
+     "p": "Finita l’esperienza, nuovi arti possono raccontare nuove filiere: Frank resta in evoluzione, un personaggio per tante storie diverse.",
+     "tipo": "largo",
+     "im": [
+      [
+       "assets/img/frank/folla.webp",
+       "Tanti Frank con arti di colori diversi"
+      ]
+     ]
+    }
+   ],
+   "crediti": "Design per la Sostenibilità, Università di Firenze, a.a. 2020/2021. Docenti: Giuseppe Lotti, Marco Fioravanti. Con Riccardo Petruzzelli."
   }
  }
 }
