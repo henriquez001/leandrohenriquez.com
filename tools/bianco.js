@@ -31,7 +31,7 @@ const extra=leggi('data/bianco.json').progetti;
 const PR=leggi('data/progetti.json').progetti.filter(p=>p.pubblicato).map(p=>{const x=extra[p.slug]||{};
   return {slug:p.slug,nome:p.nome,tipo:cap(p.tipo),anno:p.anno||x.anno||'',cliente:x.cliente||'',con:x.con||'',ruolo:x.ruolo||'',esito:x.esito||'',
     gruppo:x.gruppo||'',cat:x.categoria||'',col:x.colore||'#F3F3F2',breve:x.breve||p.descrizione||'',testo:x.testo||(p.descrizione?[p.descrizione]:[]),
-    img:'/'+(x.immagine||p.anteprima),cut:x.immagine?!!x.scontornata:/\.png$/i.test(p.anteprima),apertura:x.apertura?'/'+x.apertura:'',galleria:(x.galleria||[]).map(g=>'/'+g),
+    img:'/'+(x.immagine||p.anteprima),cut:x.immagine?!!x.scontornata:/\.png$/i.test(p.anteprima),apertura:x.apertura||null,galleria:(x.galleria||[]).map(g=>'/'+g),
     dati:x.dati||[],capitoli:x.capitoli||[],crediti:x.crediti||'',
     scheda:(p.scheda||[]).filter(v=>!['premio','con'].includes(v.voce))};});
 const chi=p=>[p.cliente?'per '+p.cliente:'',p.con?(p.con==='In team'?'in team':'con '+p.con):''].filter(Boolean).join(' · ');
@@ -133,12 +133,19 @@ function capitolo(c,i){const tipo=c.tipo||'largo',im=c.im||[];let h;
   else if(tipo==='coppia') h=`<div class="im coppia">${im.map(a=>figura(a)).join('')}</div>`;
   else h=`<div class="im largo">${im.map(a=>figura(a,tipo==='pannello'?'pann':tipo==='chiaro'?'chiaro':'')).join('')}</div>`;
   return `<section class="cap frasi"><p class="eti"><b>${nn(i)}</b>${esc(c.t)}</p><h2>${esc(c.h)}</h2>${c.p?`<p class="p">${esc(c.p)}</p>`:''}${im.length?h:''}</section>`;}
+/* apertura della scheda: il prodotto intero nella prima schermata. `prodotto` = [sinistra, destra, alto, basso] del prodotto dentro
+   l'immagine (0–1): il CSS lo ingrandisce fino a riempire il riquadro. Senza `apertura` (progetti nuovi dal pannello) l'immagine sta intera. */
+function apertura(p){const a=p.apertura;if(!a)return `<figure class="fig"><img src="${p.img}" alt="${alt(p)}"></figure>`;
+  const n=v=>+v.toFixed(3),st=[],[x1,x2,y1,y2]=a.prodotto||[];
+  if(a.fondo)st.push(`--c:${a.fondo}`);if(a.punto)st.push(`--punto:${a.punto}`);if(a.max)st.push(`--max:${a.max}px`);
+  if(a.prodotto)st.push(`--bw:${n(x2-x1)};--bh:${n(y2-y1)};--ar:${n(a.misure[0]/a.misure[1])}`,...(a.basso?[]:[`--dx:${n(50-50*(x1+x2))}%;--dy:${n(50-50*(y1+y2))}%`]));
+  return `<figure class="fig${a.foto?' foto':a.prodotto?' misura':''}${a.basso?' basso':''}"${st.length?` style="${esc(st.join(';'))}"`:''}><img src="/${a.img}" width="${a.misure[0]}" height="${a.misure[1]}" alt="${alt(p)}"></figure>`;}
 PR.forEach((p,i)=>{const nx=PR[(i+1)%PR.length];
   const sch=[['Tipo',p.tipo],['Cliente',p.cliente],['Con',p.con],['Anno',p.anno],['Il mio ruolo',p.ruolo],['Esito',p.esito]].filter(r=>r[1]).concat(p.dati,p.scheda.map(v=>[cap(v.voce),v.valore]));
   pagina({file:`lavori/${p.slug}/index.html`,url:`/lavori/${p.slug}/`,titolo:`${p.nome}, ${p.tipo.toLowerCase()} · Leandro Henriquez`,desc:(p.testo[0]||p.breve).slice(0,300),sez:'lavori',nome:p.nome,immagine:/\.(jpe?g|png)$/i.test(p.img)?p.img:'/assets/img/og.jpg',
    corpo:`<article class="v prog" style="--c:${p.col}">
-${testa(['/lavori/','Tutti i lavori','Lavori'],p.nome,esc(p.breve),p.nome.length>9?'lungo':'')}
-<figure class="fig${p.cut&&!p.apertura?' cut':''}"><img src="${p.apertura||p.img}" alt="${alt(p)}"></figure>
+<div class="ap">${testa(['/lavori/','Tutti i lavori','Lavori'],p.nome,esc(p.breve),p.nome.length>9?'lungo':'')}
+${apertura(p)}</div>
 <div class="corpo"><dl>${sch.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl><div class="testo">${p.testo.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>
 ${p.capitoli.map(capitolo).join('')}${!p.capitoli.length&&p.galleria.length?`<div class="gal">${p.galleria.map(g=>`<figure class="fig"><img src="${g}" alt="${esc(p.nome)}, dettaglio" loading="lazy"></figure>`).join('')}</div>`:''}${p.crediti?`<div class="cap"><p class="crediti"><b>Crediti</b>${esc(p.crediti)}</p></div>`:''}
 <a class="pross" href="/lavori/${nx.slug}/" data-nome="${esc(nx.nome)}" data-conta="apri-${nx.slug}"><small>Progetto successivo</small><b>${esc(nx.nome)} →</b><span>${esc(nx.tipo)}</span></a>

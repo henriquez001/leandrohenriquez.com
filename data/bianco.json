@@ -14,7 +14,14 @@
     "È progettato per essere usato in posizione verticale o orizzontale, così chi ne ha bisogno può usarlo come un banchetto. In verticale resta un case unico, innovativo ed esteticamente accattivante.",
     "Il case è stato prodotto ed è stato in vendita online."
    ],
-   "apertura": "assets/img/hydra/apertura.webp",
+   "apertura": {
+    "img": "assets/img/hydra/intero.webp",
+    "foto": true,
+    "misure": [
+     1800,
+     1125
+    ]
+   },
    "dati": [
     [
      "Radiatore",
@@ -112,7 +119,21 @@
     "Il progetto è stato sviluppato in collaborazione con lo studio GanzoDesign.",
     "Su brief e hardware del cliente è stato sviluppato un design con uno stile ben definito e caratterizzante, portando avanti il progetto su varie revisioni di allineamento fino alla consegna."
    ],
-   "anno": "2025"
+   "anno": "2025",
+   "apertura": {
+    "img": "assets/img/cut-brtw.png",
+    "prodotto": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "max": 560,
+    "misure": [
+     469,
+     533
+    ]
+   }
   },
   "baiyun": {
    "gruppo": "aziende",
@@ -128,7 +149,19 @@
    ],
    "anno": "2021",
    "immagine": "assets/img/baiyun/insieme.webp",
-   "apertura": "assets/img/baiyun/apertura.webp",
+   "apertura": {
+    "img": "assets/img/baiyun/insieme.webp",
+    "prodotto": [
+     0.15,
+     0.88,
+     0.04,
+     0.86
+    ],
+    "misure": [
+     1586,
+     1800
+    ]
+   },
    "scontornata": true,
    "dati": [
     [
@@ -205,7 +238,20 @@
     "In collaborazione con lo studio Bottega Industriale è stato progettato un packaging per l’azienda La Fornace: doveva contenere una bottiglia di olio e una di vino, come confezione regalo in edizione limitata.",
     "Sono state progettate le fustelle e le grafiche coordinate; il progetto è stato poi realizzato dall’azienda."
    ],
-   "apertura": "assets/img/la-fornace/apertura.webp",
+   "apertura": {
+    "img": "assets/img/la-fornace/aperta.webp",
+    "prodotto": [
+     0.02,
+     0.98,
+     0.02,
+     0.98
+    ],
+    "fondo": "#EFE9DD",
+    "misure": [
+     1480,
+     1660
+    ]
+   },
    "capitoli": [
     {
      "t": "La confezione",
@@ -267,7 +313,15 @@
     "Progettata con Rucina Jogani (MIT Institute of Design, Pune) al workshop Pending Cultures 2017 dell’Università di Firenze, dove ha vinto il primo premio."
    ],
    "immagine": "assets/img/oopar/frontale.webp",
-   "apertura": "assets/img/oopar/apertura.webp",
+   "apertura": {
+    "img": "assets/img/oopar/tavolo.webp",
+    "foto": true,
+    "punto": "32% 50%",
+    "misure": [
+     1500,
+     1500
+    ]
+   },
    "galleria": [
     "assets/img/oopar/laterale.webp",
     "assets/img/oopar/dettaglio.webp",
@@ -329,7 +383,21 @@
     "Il progetto di tesi ONE è una macchina da caffè che vuole porre un punto di vista diverso su questa categoria di elettrodomestici e cerca di trascendere il concetto di branding legato alla singola macchina.",
     "Le sue caratteristiche la rendono versatile ed eticamente sostenibile."
    ],
-   "apertura": "assets/img/one/apertura.webp"
+   "apertura": {
+    "img": "assets/img/cut-one.png",
+    "prodotto": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "basso": true,
+    "max": 500,
+    "misure": [
+     413,
+     544
+    ]
+   }
   },
   "green-hero": {
    "gruppo": "ricerca",
@@ -359,7 +427,19 @@
    "crediti": "Laboratorio di Product Design e Metodi per l’Innovazione, Università di Firenze, a.a. 2019/2020. Docenti: Stefano Follesa, Marco Marseglia, Federico Rotini.",
    "scontornata": true,
    "immagine": "assets/img/green-hero/kit.webp",
-   "apertura": "assets/img/green-hero/apertura.webp",
+   "apertura": {
+    "img": "assets/img/green-hero/kit.webp",
+    "prodotto": [
+     0.24,
+     0.81,
+     0.02,
+     0.88
+    ],
+    "misure": [
+     1800,
+     1207
+    ]
+   },
    "capitoli": [
     {
      "t": "Otto in uno",
@@ -486,7 +566,19 @@
    ],
    "anno": "2020",
    "immagine": "assets/img/andy/colori.webp",
-   "apertura": "assets/img/andy/apertura.webp",
+   "apertura": {
+    "img": "assets/img/andy/colori.webp",
+    "prodotto": [
+     0.25,
+     0.71,
+     0.22,
+     0.8
+    ],
+    "misure": [
+     1800,
+     1241
+    ]
+   },
    "scontornata": true,
    "dati": [
     [
@@ -620,7 +712,19 @@
    "anno": "2020",
    "con": "Riccardo Petruzzelli",
    "immagine": "assets/img/otto/grip.webp",
-   "apertura": "assets/img/otto/apertura.webp",
+   "apertura": {
+    "img": "assets/img/otto/grip.webp",
+    "prodotto": [
+     0.43,
+     0.62,
+     0,
+     0.9
+    ],
+    "misure": [
+     1400,
+     1152
+    ]
+   },
    "scontornata": true,
    "dati": [
     [
@@ -747,7 +851,19 @@
    "esito": "Progetto d’esame",
    "anno": "2021",
    "immagine": "assets/img/frank/sulla-scatola.webp",
-   "apertura": "assets/img/frank/gruppo-2x1.webp",
+   "apertura": {
+    "img": "assets/img/frank/sulla-scatola.webp",
+    "prodotto": [
+     0.16,
+     0.75,
+     0.01,
+     0.93
+    ],
+    "misure": [
+     1469,
+     1170
+    ]
+   },
    "scontornata": true,
    "dati": [
     [
