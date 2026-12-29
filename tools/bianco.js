@@ -137,9 +137,9 @@ function capitolo(c,i){const tipo=c.tipo||'largo',im=c.im||[];let h;
    l'immagine (0–1): il CSS lo ingrandisce fino a riempire il riquadro. Senza `apertura` (progetti nuovi dal pannello) l'immagine sta intera. */
 function apertura(p){const a=p.apertura;if(!a)return `<figure class="fig"><img src="${p.img}" alt="${alt(p)}"></figure>`;
   const n=v=>+v.toFixed(3),st=[],[x1,x2,y1,y2]=a.prodotto||[];
-  if(a.fondo)st.push(`--c:${a.fondo}`);if(a.punto)st.push(`--punto:${a.punto}`);if(a.max)st.push(`--max:${a.max}px`);
+  if(a.fondo)st.push(`--c:${a.fondo}`);if(a.punto)st.push(`--punto:${a.punto}`);if(a.max)st.push(`--max:${a.max}px`);if(a.intera)st.push(`--ar:${n(a.misure[0]/a.misure[1])}`);
   if(a.prodotto)st.push(`--bw:${n(x2-x1)};--bh:${n(y2-y1)};--ar:${n(a.misure[0]/a.misure[1])}`,...(a.basso?[]:[`--dx:${n(50-50*(x1+x2))}%;--dy:${n(50-50*(y1+y2))}%`]));
-  return `<figure class="fig${a.foto?' foto':a.prodotto?' misura':''}${a.basso?' basso':''}"${st.length?` style="${esc(st.join(';'))}"`:''}><img src="/${a.img}" width="${a.misure[0]}" height="${a.misure[1]}" alt="${alt(p)}"></figure>`;}
+  return `<figure class="fig${a.foto?' foto':a.intera?' intera':a.prodotto?' misura':''}${a.basso?' basso':''}"${st.length?` style="${esc(st.join(';'))}"`:''}><img src="/${a.img}" width="${a.misure[0]}" height="${a.misure[1]}" alt="${alt(p)}"></figure>`;}
 PR.forEach((p,i)=>{const nx=PR[(i+1)%PR.length];
   const sch=[['Tipo',p.tipo],['Cliente',p.cliente],['Con',p.con],['Anno',p.anno],['Il mio ruolo',p.ruolo],['Esito',p.esito]].filter(r=>r[1]).concat(p.dati,p.scheda.map(v=>[cap(v.voce),v.valore]));
   pagina({file:`lavori/${p.slug}/index.html`,url:`/lavori/${p.slug}/`,titolo:`${p.nome}, ${p.tipo.toLowerCase()} · Leandro Henriquez`,desc:(p.testo[0]||p.breve).slice(0,300),sez:'lavori',nome:p.nome,immagine:/\.(jpe?g|png)$/i.test(p.img)?p.img:'/assets/img/og.jpg',

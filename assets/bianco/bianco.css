@@ -115,6 +115,8 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .ap .misura img{max-width:none;max-height:none;width:min(84cqw / var(--bw),86cqh / var(--bh) * var(--ar),var(--max,9999px));translate:var(--dx,0) var(--dy,0)}
 .ap .foto img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:var(--punto,50% 50%)}
 .ap .basso{align-items:end}
+.ap .intera{background:none;place-items:end}
+.ap .intera img{max-width:none;max-height:none;width:min(100cqw,100cqh * var(--ar))}
 .corpo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;padding:clamp(40px,5vw,72px) 0 clamp(56px,8vw,120px)}
 .corpo dl{grid-column:2/6;align-self:start;border-top:1px solid var(--line)}
 .corpo dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -220,6 +222,7 @@ body.mini .v{padding:20px}body.mini .app{padding:0;row-gap:16px}body.mini .app f
   .tre,.tre.due{grid-template-columns:minmax(0,1fr)}.quattro{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:min(100svh,820px);padding-top:72px}.v .ap h1{margin-top:0}
   .ap .foto{aspect-ratio:1/1;align-self:start}
+  .ap .intera{place-items:start}
   .fig{aspect-ratio:4/3}.fig.cut img{max-width:92%}.gal{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:900px) and (orientation:landscape){ /* telefono in orizzontale: di nuovo affiancati */
