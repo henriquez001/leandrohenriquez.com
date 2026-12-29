@@ -1,6 +1,14 @@
 {
   "app": [
     {
+      "slug": "simulatore-pcb",
+      "nome": "Simulatore PCB",
+      "tipo": "programma",
+      "descrizione": "Apre un progetto KiCad, mostra la scheda in 3D e controlla le alimentazioni. Tutto nel browser.",
+      "stato": "pronta",
+      "pubblicato": true
+    },
+    {
       "slug": "peso-cane",
       "nome": "Peso futuro del cane",
       "tipo": "calcolatore",

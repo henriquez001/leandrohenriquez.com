@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio · Leandro Henriquez</title>
-<meta name="description" content="Piccole app fatte da Leandro Henriquez: si provano direttamente nel browser.">
+<meta name="description" content="Programmi e piccole app di Leandro Henriquez: un simulatore di schede elettroniche, Vitrum per i render e altri strumenti da provare.">
 <link rel="canonical" href="https://leandrohenriquez.com/laboratorio/">
 <meta property="og:title" content="Laboratorio · Leandro Henriquez">
-<meta property="og:description" content="Piccole app fatte da Leandro Henriquez: si provano direttamente nel browser.">
+<meta property="og:description" content="Programmi e piccole app di Leandro Henriquez: un simulatore di schede elettroniche, Vitrum per i render e altri strumenti da provare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leandrohenriquez.com/laboratorio/">
 <meta property="og:image" content="https://leandrohenriquez.com/assets/img/og.jpg">
@@ -37,10 +37,14 @@
 <header><a class="indietro" href="/" data-nome="henriquez">← Inizio</a><h1 data-parole>Strumenti che costruisco.</h1><p class="lead">Oltre ai progetti, scrivo programmi: alcuni si usano direttamente qui, senza installare niente.</p></header>
 <div class="lab">
   <!-- app:inizio (generato da data/app.json) -->
-    <article class="t wide"><div class="k"><span>01 · calcolatore</span><a class="tag on" href="../app/peso-cane/">apri ↗</a></div><h2>Peso futuro del cane</h2><p>Quanto peserà da adulto, partendo dal peso e dall'età di oggi.</p><iframe class="prova" src="../app/peso-cane/?mini=1" title="Peso futuro del cane, prova" loading="lazy"></iframe></article>
+    <article class="t wide"><div class="k"><span>01 · programma</span><a class="tag on" href="../app/simulatore-pcb/">apri ↗</a></div><h2>Simulatore PCB</h2><p>Apre un progetto KiCad, mostra la scheda in 3D e controlla le alimentazioni. Tutto nel browser.</p><iframe class="prova" src="../app/simulatore-pcb/?mini=1" title="Simulatore PCB, prova" loading="lazy"></iframe></article>
+    <article class="t"><div class="k"><span>02 · calcolatore</span><a class="tag on" href="../app/peso-cane/">apri ↗</a></div><h2>Peso futuro del cane</h2><p>Quanto peserà da adulto, partendo dal peso e dall'età di oggi.</p><iframe class="prova" src="../app/peso-cane/?mini=1" title="Peso futuro del cane, prova" loading="lazy"></iframe></article>
     <!-- app:fine -->
   <a class="vit" href="/vitrum/"><span class="k"><span>Programma · Windows</span><span class="tag on">apri ↗</span></span><h2>Vitrum</h2><p>Il mio programma di render e materiali per prodotti. Ha la sua pagina, che resta nel suo stile.</p></a>
 </div>
+  <template data-scena="simulatore-pcb"><section class="atto" data-f="Apri un progetto KiCad.|La scheda diventa un oggetto da girare.|E il programma ti dice che cosa non torna."><div class="fermo"><h2></h2><div class="og"><div class="giro"></div></div><div class="dice"><p aria-live="off"></p><a class="tasto" href="/app/simulatore-pcb/" data-conta="apri-simulatore-pcb">Prova con la tua scheda</a></div><small class="cred">Scheda di prova: <a href="https://gitlab.com/kicad/code/kicad/-/tree/9.0/demos/pic_programmer" rel="noopener">KiCad</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="noopener">CC BY-SA 4.0</a></small></div></section></template>
+  <template data-scena="vitrum"><section class="atto buio" data-f="Entra il CAD.|Scegli materiali e luci.|Esce la foto."><div class="fermo"><h2></h2><div class="og"><img src="/vitrum/img/vitrum-render.webp" alt="La finestra di Vitrum con una lampada"><img src="/vitrum/img/oopar-tre-quarti.webp" alt="La lampada Oopar, foto fatta con Vitrum"></div><div class="dice"><p aria-live="off"></p><a class="tasto" href="/vitrum/" data-conta="apri-vitrum">Vai a Vitrum</a></div></div></section></template>
+  <template data-scena="peso-cane"><section class="atto num" data-f="A 24 settimane pesa 11,4 kg.|Cresce ancora per mesi.|Da adulto peserà quasi 25 kg."><div class="fermo"><h2></h2><div class="og"><output>11,4</output><div class="barra"><i></i></div></div><div class="dice"><p aria-live="off"></p><a class="tasto" href="/app/peso-cane/" data-conta="apri-peso-cane">Calcola per il tuo cane</a></div></div></section></template>
 </article>
 </main>
 <footer class="piede"><a class="grande" href="/contatti/" data-nome="Contatti">Parliamo di un progetto<sup>01</sup></a><a class="grande" href="/studio/" data-nome="Studio">Studio<sup>02</sup></a>

@@ -126,7 +126,7 @@ await prova('pagina progetto: legge e salva solo se valida',async()=>{const r=aw
   assert.equal((await chiama('PUT','/api/progetti/oopar/pagina',{cookie:cProp,corpo:{base:r.dati.base,pagina:{titolo:''}}})).stato,422);
   assert.equal((await chiama('PUT','/api/progetti/oopar/pagina',{cookie:cProp,corpo:{base:r.dati.base,pagina:r.dati.pagina}})).stato,200);});
 await prova('app: nuova app in arrivo, poi file caricato e riquadro generato',async()=>{
-  let r=await chiama('GET','/api/app',{cookie:cProp});assert.equal(r.dati.app.length,2);
+  let r=await chiama('GET','/api/app',{cookie:cProp});assert.equal(r.dati.app.length,JSON.parse(files.get('data/app.json')).app.length);
   // il contatore conta le app pubblicate: lo si ricava dai dati veri, che cambiano dal pannello.
   // Non tutti gli stili lo mostrano (bianco no): si controlla solo dove la pagina lo ha.
   const pubblicate=r.dati.app.filter(a=>a.pubblicato).length,haContatore=/<span id="nApp">/.test(commits[head].files.get('laboratorio/index.html'));
