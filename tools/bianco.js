@@ -168,15 +168,21 @@ ${testa(['/','Inizio','henriquez'],'Parliamo del tuo progetto.','Scrivimi due ri
 <label>Il progetto in breve<textarea name="d" rows="5" required></textarea></label><button type="submit">Prepara l’email</button><p class="nota">Il modulo apre il tuo programma di posta con il messaggio già scritto. Il sito non salva niente.</p></form></div>
 </article>`});
 
-/* ---- Laboratorio: i riquadri tra i segnaposto sono quelli comuni a tutti gli stili (schema.js, pannello) ---- */
+/* ---- Laboratorio «A scena» (scelta di Leandro del 29/12/2026): uno strumento per volta a schermo pieno, legato allo scorrimento.
+   I riquadri tra i segnaposto sono quelli comuni a tutti gli stili (schema.js, pannello): si leggono senza JavaScript; bianco.js
+   mette al loro posto la scena con lo stesso nome (data-scena = slug), o una scena semplice per le app che non ne hanno una. ---- */
 const app=leggi('data/app.json');
-pagina({file:'laboratorio/index.html',url:'/laboratorio/',titolo:'Laboratorio · Leandro Henriquez',desc:'Piccole app fatte da Leandro Henriquez: si provano direttamente nel browser.',sez:'laboratorio',nome:'Laboratorio',corpo:inserisciRiquadri(`<article class="v">
+const scena=(slug,classe,frasi,dentro,href,tasto,nota='')=>`  <template data-scena="${slug}"><section class="atto${classe}" data-f="${frasi.join('|')}"><div class="fermo"><h2></h2><div class="og">${dentro}</div><div class="dice"><p aria-live="off"></p><a class="tasto" href="${href}" data-conta="apri-${slug}">${tasto}</a></div>${nota}</div></section></template>`;
+pagina({file:'laboratorio/index.html',url:'/laboratorio/',titolo:'Laboratorio · Leandro Henriquez',desc:'Programmi e piccole app di Leandro Henriquez: un simulatore di schede elettroniche, Vitrum per i render e altri strumenti da provare.',sez:'laboratorio',nome:'Laboratorio',corpo:inserisciRiquadri(`<article class="v">
 ${testa(['/','Inizio','henriquez'],'Strumenti che costruisco.','Oltre ai progetti, scrivo programmi: alcuni si usano direttamente qui, senza installare niente.')}
 <div class="lab">
   <!-- app:inizio (generato da data/app.json) -->
     <!-- app:fine -->
   <a class="vit" href="/vitrum/"><span class="k"><span>Programma · Windows</span><span class="tag on">apri ↗</span></span><h2>Vitrum</h2><p>Il mio programma di render e materiali per prodotti. Ha la sua pagina, che resta nel suo stile.</p></a>
 </div>
+${scena('simulatore-pcb','',['Apri un progetto KiCad.','La scheda diventa un oggetto da girare.','E il programma ti dice che cosa non torna.'],'<div class="giro"></div>','/app/simulatore-pcb/','Prova con la tua scheda','<small class="cred">Scheda di prova: <a href="https://gitlab.com/kicad/code/kicad/-/tree/9.0/demos/pic_programmer" rel="noopener">KiCad</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="noopener">CC BY-SA 4.0</a></small>')}
+${scena('vitrum',' buio',['Entra il CAD.','Scegli materiali e luci.','Esce la foto.'],'<img src="/vitrum/img/vitrum-render.webp" alt="La finestra di Vitrum con una lampada"><img src="/vitrum/img/oopar-tre-quarti.webp" alt="La lampada Oopar, foto fatta con Vitrum">','/vitrum/','Vai a Vitrum')}
+${scena('peso-cane',' num',['A 24 settimane pesa 11,4 kg.','Cresce ancora per mesi.','Da adulto peserà quasi 25 kg.'],'<output>11,4</output><div class="barra"><i></i></div>','/app/peso-cane/','Calcola per il tuo cane')}
 </article>`,app)});
 
 /* ---- Privacy (testo dell'informativa del 2 novembre 2026) ---- */

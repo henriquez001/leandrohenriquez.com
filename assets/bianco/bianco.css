@@ -156,6 +156,30 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .lab h2{font:var(--dw) clamp(30px,4.4vw,68px)/1.1 var(--disp);letter-spacing:var(--dt)}
 .lab p{color:var(--ink-2);max-width:44ch}
 .lab iframe{width:100%;height:520px;border:1px solid var(--line);margin-top:14px;background:var(--carta)}
+/* Laboratorio «A scena» (scelta di Leandro del 29/12/2026, C del giro 1): bianco.js mette le scene al posto dei riquadri */
+.a-scena>header{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+.a-scena .lab{display:block;margin:0 calc(-1 * var(--g));padding:0}
+.tasto{display:inline-flex;align-items:center;flex:none;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 16px var(--f);transition:transform .1s ease-out}.tasto:active{transform:scale(.97)}
+.atto{height:100svh}.mv .atto:not(.corto){height:420vh}
+.atto .fermo{position:sticky;top:0;height:100svh;overflow:clip;display:grid;place-items:center}
+.atto h2{position:absolute;left:0;top:50%;translate:0 -62%;white-space:nowrap;font:var(--dw) 27vw/1 var(--disp);letter-spacing:-.04em;will-change:transform}
+.atto .og{position:relative;width:min(74vw,1150px);display:grid;place-items:center}
+.atto .og>img{width:100%;aspect-ratio:16/10;object-fit:cover;grid-area:1/1}.atto .og>img+img{clip-path:inset(calc(100% - var(--q,0)*100%) 0 0 0)}
+.atto .dice{position:absolute;left:var(--g);right:var(--g);bottom:clamp(24px,5vh,56px);display:flex;justify-content:space-between;align-items:end;gap:24px}
+.atto .dice p{font:var(--dw) clamp(22px,2.4vw,38px)/1.25 var(--disp);max-width:22ch;letter-spacing:-.01em;color:inherit;background:var(--carta);padding:.2em .4em .25em 0}
+.atto.buio .fermo{background:var(--ink);color:#fff}.atto.buio .tasto{background:#fff;color:var(--ink)}.atto.buio .dice p{background:var(--ink)}
+.scuro .bar{color:#fff}.scuro .bar nav a{color:rgba(255,255,255,.75)}.scuro .bar nav a[aria-current],.scuro .bar nav a:hover{color:#fff}.scuro .trattini::before{border-color:#fff}
+.scuro .menu.open{color:var(--ink)}.scuro .trattini[aria-expanded=true]::before{border-color:var(--ink)}
+.atto.num .og{width:100%}.atto.num h2{font-size:14px;letter-spacing:0;position:static;translate:none;color:var(--ink-2);margin-bottom:-6vh}.atto.num .fermo{align-content:center}
+.atto output{font:var(--dw) min(40vw,62svh)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.atto .barra{width:min(74vw,900px);height:3px;margin-top:clamp(20px,5vh,56px);background:var(--ink-3)}.atto .barra i{display:block;height:100%;background:var(--ink);transform-origin:0 0}
+.atto.corto h2{position:static;translate:none;white-space:normal;font-size:clamp(56px,14vw,220px);padding:0 var(--g);text-align:center;overflow-wrap:anywhere}
+/* la scheda del Simulatore PCB: 30 pose, si gira con lo scorrimento, col dito e con le frecce */
+.giro{position:relative;width:100%;aspect-ratio:957/463;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.giro:active{cursor:grabbing}
+.giro img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none}.giro img.su{visibility:visible}
+@media (max-width:900px){.atto .og{width:112vw}.atto h2{font-size:44vw;translate:0 -90%}.atto .dice{flex-direction:column;align-items:start;gap:12px}.atto output{font-size:46vw}.atto .barra{width:84vw}.atto.num h2{margin-bottom:12px}}
+html:not(.mv) .atto .dice p{max-width:44ch;font-size:clamp(17px,1.5vw,22px);background:none}
+.cred{position:absolute;left:var(--g);bottom:6px;font-size:12px;line-height:1.3;color:var(--ink-2)}.cred a{color:inherit}
 /* app */
 .app{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;padding:clamp(40px,5vw,72px) 0 clamp(56px,8vw,112px)}
 .app form{grid-column:2/6;display:grid;gap:16px;align-content:start}

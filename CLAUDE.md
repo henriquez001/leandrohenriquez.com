@@ -103,6 +103,13 @@ nel repo, non cancellarlo). Lo stato del lavoro e i problemi aperti sono in HAND
 - `laboratorio/` — pagina delle app (variante B scelta il 1/11/2026). Elenco in `data/app.json`; i riquadri
   tra i segnaposto `app:inizio`/`app:fine` sono GENERATI (`node tools/genera-indice.js`). Ogni app è una
   pagina indipendente in `app/<slug>/index.html` e mostra una versione ridotta con `?mini=1`.
+  Nello stile bianco la pagina è **«A scena»** (scelta di Leandro del 29/12/2026, C del giro 1): una scena a schermo pieno per strumento, legata allo
+  scorrimento (420vh ciascuna). I riquadri generati restano nell'HTML (si leggono senza JavaScript, li scrive anche il pannello) e `bianco.js` li sostituisce
+  con i `<template data-scena="<slug>">` di `tools/bianco.js`; un'app senza template ha una scena semplice (nome, descrizione, «Apri»).
+- `app/simulatore-pcb/` è la BUILD del repo privato `henriquez001/pcb-sim` (`npm run build`, copiare `dist/` senza i `.woff`), non si modifica a mano.
+  MAI costruirla con i dati dei clienti: in pcb-sim devono esserci solo `src/boards/local/demo` e `public/data/pic-programmer` (scheda dimostrativa
+  di KiCad, CC BY-SA 4.0: tenere il credito nell'app e nella scena). `index.html` vero in `stili/bianco/app/simulatore-pcb/` (fascia «← Laboratorio»):
+  dopo una nuova build aggiornare lì i nomi dei file in `assets/`, poi `applica-stile.js`. Le 30 pose della scheda sono in `assets/img/simulatore-pcb/`.
 - Statistiche: GoatCounter (`leandrohenriquez.goatcounter.com`, senza cookie, citato in privacy). Lo script
   `count.js` è in ogni pagina pubblica tranne le app (si aprono anche dentro il Laboratorio); gli eventi
   passano da `conta()` in common.js: `email-copiata`, `apri-<progetto>`, `clic-linkedin`.
