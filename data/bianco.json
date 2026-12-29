@@ -541,7 +541,7 @@
     },
     {
      "t": "Tavola tecnica",
-     "h": "Le quote di massima, dal disegno del 7 luglio 2020.",
+     "h": "Le quote di massima.",
      "p": "Il prodotto completo in scala 1:2: pianta, prospetti e fianchi.",
      "tipo": "chiaro",
      "im": [
@@ -686,7 +686,7 @@
     },
     {
      "t": "Tavola tecnica",
-     "h": "Le misure, dal disegno del 3 luglio 2020.",
+     "h": "Le misure.",
      "p": "Viste, sezioni e particolari in scala 1:1 e 1:2.",
      "tipo": "chiaro",
      "im": [
