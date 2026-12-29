@@ -75,6 +75,14 @@ $$('.frasi h2,.frasi h3').forEach(function(h){ parole(h,1); });
 /* comparsa una volta */
 var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -10% 0px'});
 $$('.rv').forEach(function(el){ io.observe(el); });
+/* immagini dei progetti a tendina: partono quando si vedono, sono caricate e il sipario si è alzato */
+var via=performance.now()+(primo?1500:arrivo?450:0);
+var io3=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io3.unobserve(e.target);
+  var f=e.target, su=function(){ setTimeout(function(){ f.classList.add('vis'); },Math.max(0,via-performance.now())); };
+  f.querySelector('img').decode().then(su,su); }); },{threshold:.15});
+/* un'immagine del tutto coperta non parte da sola con loading="lazy": la si chiama un po' prima che arrivi */
+var io4=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io4.unobserve(e.target); e.target.querySelector('img').loading='eager'; } }); },{rootMargin:'900px 900px'});
+$$('.fig,.cap figure').forEach(function(f){ if(f.querySelector('img')){ io4.observe(f); io3.observe(f); } });
 /* legati allo scorrimento, 1 a 1: scritta gigante, frasi, immagini */
 var banda=$('#banda'), frasi=$$('.frasi h2,.frasi h3'), IM=$$('.riga .im img'), er=$('.apri .scena img'), att=false;
 function muovi(){ att=false; var H=innerHeight;
