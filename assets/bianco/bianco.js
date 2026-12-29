@@ -34,11 +34,16 @@ document.addEventListener('submit',function(e){ var f=e.target.closest('.modulo'
   conta('email-preparata');
   location.href='mailto:'+f.dataset.a+'?subject='+encodeURIComponent('Nuovo progetto · '+f.n.value)+'&body='+encodeURIComponent(f.d.value+'\n\n'+f.n.value+(f.a.value?' · '+f.a.value:'')); });
 
-/* strisce di immagini nelle schede: Prec e Succ, frecce della tastiera; lo scorrimento resta quello nativo */
+/* strisce di immagini nelle schede: conteggio, frecce a schermo e da tastiera; lo scorrimento resta quello nativo */
 $$('.striscia').forEach(function(s){ var sc=s.querySelector('.sc');
   function va(dir){ var o=sc.getBoundingClientRect().left, x=sc.scrollLeft, pad=parseFloat(getComputedStyle(sc).scrollPaddingLeft)||0, t=null;
     [].forEach.call(sc.children,function(e){ var l=e.getBoundingClientRect().left-o+x-pad; if(dir>0&&t===null&&l>x+8) t=l; if(dir<0&&l<x-8) t=l; });
     if(t!==null) sc.scrollTo({left:t,behavior:document.documentElement.classList.contains('mv')?'smooth':'auto'}); }
+  var im=[].slice.call(sc.children), o=s.querySelector('output'), bt=s.querySelectorAll('.cmd button');
+  function segna(){ var x=sc.scrollLeft, max=sc.scrollWidth-sc.clientWidth, k=0; s.classList.toggle('ferma',max<4);
+    im.forEach(function(e,i){ if(e.offsetLeft-im[0].offsetLeft<=x+e.offsetWidth/2) k=i; }); if(max>4&&x>=max-4) k=im.length-1;
+    o.textContent=(k+1)+' di '+im.length; bt[0].disabled=x<4; bt[1].disabled=x>=max-4; }
+  sc.addEventListener('scroll',segna,{passive:true}); new ResizeObserver(segna).observe(sc); im.forEach(function(e){ e.firstElementChild.addEventListener('load',segna); }); segna();
   s.querySelector('.cmd').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) va(+b.dataset.d); });
   sc.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); va(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); va(-1); } });
 });

@@ -68,17 +68,6 @@
        "Il marchio ritagliato nel pannello"
       ]
      ]
-    },
-    {
-     "t": "I dettagli",
-     "h": "L’impianto a liquido, da vicino.",
-     "tipo": "largo",
-     "im": [
-      [
-       "assets/img/hydra/argento-impianto.webp",
-       "I tubi e il radiatore. Foto ModsByBenq"
-      ]
-     ]
     }
    ]
   },
@@ -827,17 +816,13 @@
    "anno": "2021",
    "immagine": "assets/img/frank/sulla-scatola.webp",
    "apertura": {
-    "img": "assets/img/frank/sulla-scatola.webp",
-    "prodotto": [
-     0.16,
-     0.75,
-     0.01,
-     0.93
-    ],
+    "img": "assets/img/frank/gruppo.webp",
+    "foto": true,
     "misure": [
-     1469,
-     1170
-    ]
+     2000,
+     1249
+    ],
+    "punto": "17% 50%"
    },
    "scontornata": true,
    "dati": [
